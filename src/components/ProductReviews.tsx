@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { Star } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { api, dateTime } from '../lib/api';
+import CountedTextarea from './CountedTextarea';
 import { Modal } from './ui';
 
 export interface ReviewSummary {
@@ -256,17 +257,14 @@ export default function ProductReviews({
               ))}
             </div>
           </fieldset>
-          <label>
-            Nhận xét
-            <textarea
-              name="body"
-              required
-              minLength={1}
-              maxLength={1400}
-              rows={4}
-              defaultValue={data?.mine?.body}
-            />
-          </label>
+          <CountedTextarea
+            label="Nhận xét"
+            name="body"
+            minLength={1}
+            maxLength={1400}
+            rows={4}
+            initialValue={data?.mine?.body}
+          />
           <p className="context-note">
             Nhận xét phù hợp sẽ hiển thị ngay sau khi hệ thống kiểm tra từ ngữ.
           </p>
