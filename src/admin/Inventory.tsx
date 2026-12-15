@@ -16,17 +16,24 @@ interface Movement {
   actor: string;
   created_at: string;
 }
+function isOutOfStock(book: Book) {
+  return book.active && book.stock === 0;
+}
+
 export default function Inventory() {
   const { data: books, loading, error, reload } = useApi<Book[]>('/admin/books');
   const movements = useApi<Movement[]>('/admin/inventory');
   const [tab, setTab] = useState('stock');
   const [q, setQ] = useState('');
   const [low, setLow] = useState(false);
+  const [onlyOut, setOnlyOut] = useState(false);
+  const outCount = books?.filter(isOutOfStock).length ?? 0;
   const [selected, setSelected] = useState<Book | null>(null);
   const { toast } = useStore();
   const close = useCallback(() => setSelected(null), []);
   const filtered = (books || []).filter(
     (b) =>
+      (!onlyOut || isOutOfStock(b)) &&
       (!low || (b.active && b.stock < (b.threshold ?? 10))) &&
       `${b.title} ${b.sku}`.toLocaleLowerCase('vi').includes(q.toLocaleLowerCase('vi')),
   );
@@ -82,6 +89,7 @@ export default function Inventory() {
             onClick={() => {
               setTab('stock');
               setLow(true);
+              setOnlyOut(false);
               setQ('');
             }}
           >
@@ -113,6 +121,14 @@ export default function Inventory() {
               <label className="checkbox-field">
                 <input type="checkbox" checked={low} onChange={(e) => setLow(e.target.checked)} />
                 Dưới ngưỡng cảnh báo
+              </label>
+              <label className="checkbox-field">
+                <input
+                  type="checkbox"
+                  checked={onlyOut}
+                  onChange={(e) => setOnlyOut(e.target.checked)}
+                />
+                Hết hàng ({outCount})
               </label>
             </div>
             {loading ? (
