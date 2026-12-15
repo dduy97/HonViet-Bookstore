@@ -4,6 +4,7 @@ import { useStore } from '../context/StoreContext';
 import { api } from '../lib/api';
 import { readReceipts } from '../lib/shop-storage';
 import type { Order } from '../types';
+import CountedTextarea from './CountedTextarea';
 import { Modal } from './ui';
 
 export default function CancelOrder({
@@ -91,17 +92,14 @@ export default function CancelOrder({
               </select>
             </label>
             {reason === 'other' && (
-              <label>
-                Chi tiết lý do
-                <textarea
-                  name="detail"
-                  required
-                  minLength={3}
-                  maxLength={500}
-                  rows={3}
-                  disabled={busy}
-                />
-              </label>
+              <CountedTextarea
+                label="Chi tiết lý do"
+                name="detail"
+                minLength={3}
+                maxLength={500}
+                rows={3}
+                disabled={busy}
+              />
             )}
             {order.payment?.method === 'qr' && (
               <p className="cancel-order-notice">

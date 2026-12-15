@@ -331,12 +331,21 @@ test('review editor requires purchase eligibility and publishes a clean customer
   view.rerender(page({ ...summary, canReview: true }));
   fireEvent.click(view.getByRole('button', { name: 'Viết đánh giá' }));
   assert.equal(view.container.querySelector('input[type=file]'), null);
+  const reviewText = 'Sách giao chậm nhưng nội dung hay.';
+  assert.ok(view.getByText('0/1400 ký tự'));
+  assert.equal(view.getByLabelText('Nhận xét').getAttribute('maxlength'), '1400');
   fireEvent.change(view.getByLabelText('Nhận xét'), {
-    target: { value: 'Sách giao chậm nhưng nội dung hay.' },
+    target: { value: reviewText },
   });
+  assert.ok(view.getByText(reviewText.length + '/1400 ký tự'));
   fireEvent.click(view.getByRole('button', { name: 'Lưu đánh giá' }));
   await waitFor(() => assert.equal(saved?.mine?.status, 'published'));
-  assert.equal(sent?.body, 'Sách giao chậm nhưng nội dung hay.');
+  assert.equal(sent?.body, reviewText);
+  view.rerender(page(saved!));
+  fireEvent.click(view.getByRole('button', { name: 'Sửa đánh giá của bạn' }));
+  assert.ok(view.getByText(reviewText.length + '/1400 ký tự'));
+  fireEvent.change(view.getByLabelText('Nhận xét'), { target: { value: '' } });
+  assert.ok(view.getByText('0/1400 ký tự'));
   assert.equal(view.queryByText('Đánh giá của bạn đang chờ duyệt.'), null);
 });
 
@@ -1245,9 +1254,24 @@ test('customer cancellation asks for confirmation and updates the order only aft
       view.getByRole('button', { name: 'Xác nhận hủy đơn' }).hasAttribute('disabled'),
       true,
     );
+    const selectReason = () =>
+      fireEvent.change(view.getByLabelText('Lý do hủy'), {
+        target: { value: 'other' },
+      });
+    selectReason();
+    assert.ok(view.getByText('0/500 ký tự'));
+    const detail = view.getByLabelText('Chi tiết lý do');
+    assert.equal(detail.getAttribute('maxlength'), '500');
+    fireEvent.change(detail, { target: { value: 'Đặt nhầm' } });
+    assert.ok(view.getByText('8/500 ký tự'));
+    fireEvent.change(detail, { target: { value: ' ab ' } });
+    fireEvent.click(view.getByRole('button', { name: 'Xác nhận hủy đơn' }));
+    assert.ok(view.getByText('Vui lòng nhập lý do hủy ít nhất 3 ký tự.'));
     fireEvent.click(view.getByRole('button', { name: 'Giữ lại đơn' }));
     assert.equal(calls, 0);
     fireEvent.click(view.getByRole('button', { name: 'Hủy đơn hàng' }));
+    selectReason();
+    assert.ok(view.getByText('0/500 ký tự'));
     fireEvent.change(view.getByLabelText('Lý do hủy'), {
       target: { value: 'Đặt nhầm hoặc đặt trùng đơn' },
     });
