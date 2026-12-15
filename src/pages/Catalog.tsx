@@ -232,6 +232,11 @@ export default function Catalog({ wishlistOnly = false }: { wishlistOnly?: boole
           <header className="catalog-market-toolbar">
             <div className="catalog-market-results-heading">
               <h1 ref={resultsHeading}>{title}</h1>
+              {!loading && !error && data && (
+                <span aria-live="polite" style={{ fontSize: '14px', color: '#666' }}>
+                  {data.total.toLocaleString('vi-VN')} kết quả
+                </span>
+              )}
             </div>
             <div className="catalog-market-controls">
               <form
