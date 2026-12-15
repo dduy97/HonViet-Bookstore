@@ -1,0 +1,86 @@
+.user-avatar {
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  overflow: hidden;
+  border: 1px solid #edc9ce;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #fdf0f2, #f9d9df);
+  color: #9e253d;
+  font-weight: 700;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+.user-avatar img {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.account-identity > .user-avatar {
+  background: linear-gradient(145deg, #fdf0f2, #f9d9df);
+  color: #9e253d;
+}
+
+.account-avatar-settings {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: start;
+  gap: 16px;
+  margin: 0 0 28px;
+  padding: 16px;
+  border: 1px solid #f0e1e4;
+  border-radius: 14px;
+  background: #fdf9fa;
+}
+
+.account-avatar-controls > strong {
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+.account-avatar-controls > p {
+  margin: 4px 0 10px;
+  color: #69575b;
+  font-size: 0.8125rem;
+}
+
+.account-avatar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.account-avatar-actions > button {
+  display: inline-flex;
+  min-height: 36px;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 9px;
+  border: 1px solid #e7c4ca;
+  border-radius: 8px;
+  background: #fff;
+  color: #952038;
+  font-size: 0.8125rem;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.account-avatar-actions > button:hover:not(:disabled) {
+  background: #f9e8ec;
+}
+
+.account-avatar-actions > button:disabled {
+  cursor: wait;
+  opacity: 0.65;
+}
+
+.account-avatar-controls > .account-avatar-error {
+  margin: 10px 0 0;
+  color: #a72b42;
+}

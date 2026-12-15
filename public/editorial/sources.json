@@ -1,0 +1,13 @@
+{
+  "library.webp": {
+    "source": "https://images.unsplash.com/photo-1507842217343-583bb7270b66",
+    "use": "Homepage library photograph",
+    "license": "Unsplash License"
+  },
+  "reading.webp": {
+    "source": "https://images.unsplash.com/photo-1455390582262-044cdead277a",
+    "photographer": "Aaron Burden",
+    "use": "Reading and editorial section",
+    "license": "Unsplash License"
+  }
+}

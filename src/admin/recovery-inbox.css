@@ -1,0 +1,82 @@
+.admin-saas .admin-panel.recovery-inbox {
+  padding: 14px 20px;
+  margin-bottom: 16px;
+}
+.recovery-inbox header,
+.recovery-row,
+.recovery-inbox footer,
+.recovery-review footer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.recovery-inbox header > svg {
+  color: #c92230;
+}
+.recovery-inbox header h2 {
+  font: inherit;
+  font-weight: 700;
+  flex: 1;
+  margin: 0;
+}
+.recovery-inbox header button,
+.recovery-inbox .recovery-row button {
+  margin-left: auto;
+}
+.recovery-inbox p,
+.recovery-inbox time,
+.recovery-inbox small,
+.recovery-review small {
+  font-size: 13px;
+  color: #626978;
+  display: block;
+}
+.recovery-inbox p {
+  margin: 4px 0;
+}
+.recovery-inbox .form-error {
+  color: #bb162c;
+}
+.recovery-row {
+  border-top: 1px solid #eee8e8;
+  padding: 12px 0 4px;
+  margin-top: 8px;
+  justify-content: space-between;
+  font-size: 14px;
+  overflow-wrap: anywhere;
+}
+.recovery-row div {
+  flex: 1;
+  min-width: min(230px, 100%);
+}
+.recovery-inbox .button.secondary,
+.recovery-review footer .button {
+  min-height: 38px;
+  padding: 8px 14px;
+  font-size: 14px;
+}
+.recovery-review.stack-form {
+  padding: clamp(16px, 4vw, 24px);
+  gap: 14px;
+  overflow-wrap: anywhere;
+  font-size: 14px;
+}
+.recovery-review p {
+  line-height: 1.55;
+  margin: 0;
+}
+.recovery-summary {
+  padding: 14px 16px;
+  background: #f8f8fb;
+  border-radius: 12px;
+  display: grid;
+  gap: 2px;
+}
+.recovery-summary small {
+  margin-top: 6px;
+}
+.recovery-inbox footer,
+.recovery-review footer {
+  justify-content: flex-end;
+}

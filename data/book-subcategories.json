@@ -1,0 +1,10 @@
+[
+  { "parentName": "Văn học", "names": ["Tiểu thuyết", "Truyện ngắn - Tản văn", "Light Novel", "Ngôn tình"] },
+  { "parentName": "Kinh tế", "names": ["Nhân vật - Bài học kinh doanh", "Quản trị - Lãnh đạo", "Marketing - Bán hàng", "Phân tích kinh tế"] },
+  { "parentName": "Tâm lý & Kỹ năng sống", "names": ["Kỹ năng sống", "Rèn luyện nhân cách", "Tâm lý", "Sách cho tuổi mới lớn"] },
+  { "parentName": "Nuôi dạy con", "names": ["Cẩm nang làm cha mẹ", "Phương pháp giáo dục trẻ", "Phát triển trí tuệ cho trẻ", "Phát triển kỹ năng cho trẻ"] },
+  { "parentName": "Thiếu nhi", "names": ["Truyện thiếu nhi", "Kiến thức bách khoa", "Sách tranh thiếu nhi", "Vừa học vừa chơi"] },
+  { "parentName": "Tiểu sử & Hồi ký", "names": ["Câu chuyện cuộc đời", "Nhân vật lịch sử", "Hồi ký kinh doanh", "Nghệ thuật - Giải trí"] },
+  { "parentName": "Giáo khoa - Tham khảo", "names": ["Sách giáo khoa", "Sách tham khảo", "Luyện thi THPT", "Mẫu giáo"] },
+  { "parentName": "Sách học ngoại ngữ", "names": ["Tiếng Anh", "Tiếng Nhật", "Tiếng Hoa", "Tiếng Hàn"] }
+]

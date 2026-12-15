@@ -1,0 +1,14 @@
+node_modules/
+artifacts/
+data/uploads/
+dist/
+.env
+.env.*
+!.env.example
+data/*.sqlite*
+data/admin-bootstrap.txt
+coverage/
+.codex-attachments/
+hon-viet.tar.gz
+*.log
+*-reference.*

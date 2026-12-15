@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="vi">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Hồn Việt · Thiết kế giao diện và Use Case</title>
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      background: #fffaf1;
+      color: #382d28;
+      font:
+        16px Arial,
+        sans-serif;
+    }
+    a {
+      color: #8d2034;
+      text-underline-offset: 4px;
+    }
+    header,
+    main > section {
+      padding: 24px clamp(16px, 4vw, 60px);
+    }
+    header {
+      background: #fffdf8;
+      border-bottom: 1px solid #eadccb;
+    }
+    h1 {
+      margin: 0 0 14px;
+      font-size: clamp(24px, 4vw, 38px);
+    }
+    p {
+      line-height: 1.65;
+    }
+    nav,
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 12px;
+    }
+    nav a,
+    button,
+    .controls label {
+      padding: 8px 12px;
+      background: #fffaf1;
+      border: 1px solid #dfcbb8;
+      border-radius: 8px;
+      font: inherit;
+    }
+    button {
+      cursor: pointer;
+    }
+    .controls label {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .viewport {
+      height: min(78vh, 900px);
+      overflow: auto;
+      border: 1px solid #ddcbb8;
+      border-radius: 12px;
+      background: #fff1db;
+    }
+    .controls {
+      margin-bottom: 12px;
+    }
+    .canvas {
+      position: relative;
+      zoom: 0.1;
+      background: #fff1db;
+    }
+    .canvas h2,
+    .screen {
+      position: absolute;
+      margin: 0;
+    }
+    .canvas h2 {
+      font-size: 102px;
+      color: #614439;
+    }
+    .screen {
+      display: block;
+      text-decoration: none;
+    }
+    .screen span {
+      position: absolute;
+      left: 0;
+      bottom: 100%;
+      margin-bottom: 28px;
+      display: block;
+      width: 100%;
+      padding: 15px 22px;
+      border: 5px solid #e3cfb8;
+      border-radius: 27px;
+      background: #fffaf1;
+      color: #4c3731;
+      font-size: 68px;
+      font-weight: 700;
+      line-height: 1.12;
+    }
+    .screen img {
+      display: block;
+      width: 100%;
+      height: auto;
+      background: white;
+      box-shadow: 0 12px 35px #32211a2c;
+    }
+    .screen:hover span,
+    .screen:focus span {
+      border-color: #a72741;
+    }
+    .diagrams {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .diagrams img {
+      display: block;
+      width: 100%;
+      border: 1px solid #e0d4c6;
+    }
+    @media (max-width: 650px) {
+      .diagrams {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+  <header>
+    <h1>Hồn Việt · Thiết kế giao diện và Use Case</h1>
+    <nav aria-label="Tài liệu">
+      <a href="#canvas">Canvas giao diện</a>
+      <a href="#uml">Sơ đồ UML</a>
+      <a href="hon-viet-use-cases.drawio" download>Tệp draw.io</a>
+      <a href="hon-viet-figma-import.json" download>Gói nhập Figma</a>
+      <a href="tong-quan-giao-dien.png">Ảnh tổng quan</a>
+      <a href="#nhap">Hướng dẫn nhập</a>
+    </nav>
+  </header>
+  <main>
+    <section id="canvas">
+      <div class="controls">
+        <button type="button" id="fit">Vừa chiều ngang</button>
+        <label
+          >Thu phóng <input id="zoom" type="range" min="5" max="45" value="10" /><output id="ratio"
+            >10%</output
+          ></label
+        >
+        <span>Cuộn để di chuyển canvas. Bấm vào khung để mở ảnh đầy đủ.</span>
+      </div>
+      <div class="viewport" id="viewport">
+        <div class="canvas" id="board" style="width: %%BOARD_WIDTH%%px; height: %%BOARD_HEIGHT%%px">
+          %%HEADINGS%% %%SCREENS%%
+        </div>
+      </div>
+    </section>
+    <section id="uml">
+      <h2>Sơ đồ UML</h2>
+      <p>
+        Mở tệp draw.io để sửa các tác nhân, use case và liên kết.
+        <a href="doi-chieu-use-case.csv">Đối chiếu từng use case với mã nguồn và màn hình</a>.
+      </p>
+      <div class="diagrams">%%DIAGRAMS%%</div>
+    </section>
+    <section id="nhap">
+      <h2>Nhập vào Figma và draw.io</h2>
+      <p>
+        Trong draw.io, vào <b>File → Open from → Device</b> và chọn
+        <b>hon-viet-use-cases.drawio</b>.
+      </p>
+      <p>
+        Trong Figma Desktop, vào <b>Plugins → Development → Import plugin from manifest</b> và chọn
+        <b>figma-importer/manifest.json</b>. Chạy <b>Hồn Việt — Import bộ thiết kế</b>, mở
+        <b>hon-viet-figma-import.json</b> và chọn chế độ nhập. Các khung giữ vị trí như trên canvas
+        này.
+      </p>
+      <p>
+        Chọn <b>Ảnh chuẩn</b> để giữ kết quả chụp giao diện. Chọn <b>Lớp chỉnh sửa</b> để sửa chữ,
+        khung, ảnh và biểu tượng. Các hiệu ứng như chuyển động 3D, nền động và lớp bóng được đối
+        chiếu bằng ảnh chuẩn. Dữ liệu tài khoản, địa chỉ và thanh toán trong ảnh là minh họa.
+      </p>
+    </section>
+  </main>
+  <script>
+    const board = document.getElementById('board');
+    const viewport = document.getElementById('viewport');
+    const zoom = document.getElementById('zoom');
+    const ratio = document.getElementById('ratio');
+    function setZoom(value) {
+      zoom.value = String(value);
+      board.style.zoom = String(Number(zoom.value) / 100);
+      ratio.value = zoom.value + '%';
+    }
+    function fit() {
+      setZoom(Math.floor((viewport.clientWidth * 100) / parseFloat(board.style.width)));
+      viewport.scrollTo(0, 0);
+    }
+    zoom.addEventListener('input', () => setZoom(Number(zoom.value)));
+    document.getElementById('fit').addEventListener('click', fit);
+    fit();
+  </script>
+</html>

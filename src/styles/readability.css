@@ -1,0 +1,2028 @@
+/* Content remains readable at normal browser zoom, including small screens. */
+.hero-intro > p,
+.page-heading p:not(.eyebrow),
+.site-footer .footer-grid p,
+.site-footer .footer-grid > div > a:not(.logo),
+.site-footer .footer-bottom,
+.promise-bar small,
+.book-card .book-author,
+.book-card .book-category,
+.book-card .book-rating span:last-child,
+.category-card p,
+.product-info .product-author,
+.product-info .product-meta p,
+.product-info .product-price-panel > p,
+.product-info .product-promises,
+.tab-panel,
+.source-panel,
+.info-page p,
+.auth-form > .muted,
+.auth-form .auth-switch,
+.order-summary > p,
+.order-items p,
+.delivery-address p,
+.checkout-items > div > span,
+.checkout-items small {
+  color: #68735f;
+}
+.admin-app .admin-table td,
+.admin-app .admin-table th,
+.admin-app .admin-table-toolbar select,
+.admin-app .admin-search input,
+.admin-app .admin-sidebar nav > a,
+.admin-app .admin-header > div:first-of-type,
+.admin-app .admin-page-heading p:not(.eyebrow),
+.admin-app .panel-heading p,
+.admin-app .metric-card > div > span:first-child,
+.admin-app .metric-card > p,
+.admin-app .table-category,
+.admin-app .table-footer,
+.admin-app .category-stat > div:first-child,
+.admin-app .category-stat b,
+.admin-app .chart-grid-lines,
+.admin-app .chart-bar-column > small,
+.admin-app .zero-chart-label,
+.admin-app .admin-empty p,
+.admin-app .admin-status-tabs > button,
+.admin-app .admin-footer,
+.admin-app .audit-detail,
+.admin-app .admin-profile b,
+.admin-app .admin-profile small,
+.admin-app .inventory-summary > div > span,
+.admin-app .admin-quick-actions a {
+  color: #65737c;
+}
+.admin-app .table-book b,
+.admin-app .admin-table td > b,
+.admin-app .customer-cell b,
+.admin-app .panel-heading h2 {
+  color: #364852;
+}
+.admin-app .admin-table td > small,
+.admin-app .table-book small {
+  color: #71808a;
+}
+.admin-app .admin-sidebar nav > a.active,
+.admin-app .admin-status-tabs > button.active {
+  color: var(--red);
+}
+.admin-app .stock-badge {
+  color: #427153;
+}
+.admin-app .stock-badge.low {
+  color: #8a641e;
+}
+.admin-order-detail .admin-order-meta p,
+.admin-order-detail .admin-order-address p,
+.admin-order-detail .admin-order-address h4,
+.admin-order-detail .admin-order-workflow > p,
+.admin-order-detail .workflow-confirm > p,
+.stock-form label,
+.stock-form .stock-book-summary p,
+.book-editor-form label,
+.book-editor-form .editor-intro > p {
+  color: #647b70;
+}
+.book-spine .spine-foot {
+  font-size: 7px;
+}
+@media (max-width: 640px) {
+  .book-spine .spine-foot {
+    font-size: 6px;
+  }
+}
+.header-search input,
+.header-actions .account-button,
+.nav-inner,
+.footer-grid h4,
+.footer-grid > div > a:not(.logo),
+.promise-bar b,
+.category-card h3,
+.category-tabs button,
+.filter-title h3,
+.radio-label,
+.sort-label,
+.sort-label select,
+.catalog-search input,
+.catalog-search .text-button,
+.pagination > button,
+.tab-buttons > button,
+.product-author,
+.product-meta > p,
+.product-meta b,
+.quantity-control > span,
+.add-button,
+.buy-button,
+.full-detail-link,
+.cart-item-copy h3,
+.cart-item-copy > strong,
+.cart-item-actions > b,
+.order-summary > div:not(.checkout-items),
+.order-summary > .button,
+.order-summary > .text-button,
+.checkout-form label,
+.checkout-form input,
+.checkout-form textarea,
+.checkout-method b,
+.auth-form label,
+.auth-form input,
+.auth-form .button,
+.auth-switch,
+.auth-switch .text-button,
+.order-items a,
+.order-items b,
+.order-card-foot > span,
+.order-card-foot .button,
+.delivery-address b,
+.delivery-address p,
+.underlined-link,
+.button,
+.text-button {
+  font-size: 14px;
+}
+.book-card-title {
+  font-size: 15px;
+  min-height: 52px;
+  line-height: 1.75;
+}
+.book-price strong {
+  font-size: 16px;
+}
+.book-price del {
+  font-size: 12px;
+}
+.book-category,
+.book-author,
+.book-rating {
+  font-size: 12px;
+}
+.book-card-info {
+  padding-top: 17px;
+}
+.book-category {
+  letter-spacing: 0.5px;
+}
+.quick-add {
+  font-size: 14px;
+  padding: 12px;
+}
+.discount-badge {
+  font-size: 12px;
+}
+.wishlist-button {
+  width: 32px;
+  height: 32px;
+}
+.book-card-image img {
+  height: 82%;
+}
+.hero-intro > p,
+.page-heading p:not(.eyebrow),
+.footer-grid p,
+.tab-panel,
+.book-description,
+.source-panel p,
+.state-block p,
+.info-page p,
+.panel p,
+.checkout-form .form-section > .small {
+  font-size: 16px;
+}
+.hero-detail {
+  font-size: 12px;
+}
+.hero-intro > .eyebrow,
+.shelf-hint,
+.shelf-label,
+.shelf-controls,
+.shelf-controls .text-button,
+.section-top .eyebrow,
+.section-top .underlined-link,
+.eyebrow {
+  font-size: 12px;
+}
+.shelf-caption > p {
+  font-size: 12px;
+}
+.shelf-caption > span,
+.shelf-caption > span > a {
+  font-size: 13px;
+}
+.shelf-controls {
+  padding-top: 8px;
+  gap: 12px;
+}
+.shelf-controls > span {
+  max-width: none;
+}
+.shelf-dots {
+  margin-left: 0;
+}
+.category-grid {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.category-card {
+  flex-direction: column;
+  text-align: center;
+  padding: 25px 12px;
+  gap: 13px;
+}
+.category-card h3 {
+  font-size: 14px;
+}
+.category-card p,
+.category-card:last-child p {
+  font-size: 12px;
+  line-height: 1.8;
+  white-space: normal;
+}
+.category-card .category-icon {
+  width: 44px;
+  height: 44px;
+}
+.category-card h3 {
+  min-height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.category-card p {
+  margin-top: 7px;
+}
+.category-tabs {
+  gap: 25px;
+}
+.category-tabs button {
+  font-size: 14px;
+}
+.featured-section .section-top h2 {
+  max-width: 750px;
+}
+.section-top h2 {
+  font-size: 30px;
+}
+.editorial-copy > .eyebrow {
+  font-size: 12px;
+}
+.editorial-copy > p {
+  font-size: 16px;
+}
+.editorial-copy .button {
+  font-size: 14px;
+  padding: 14px 22px;
+}
+.editorial-banner {
+  padding-block: 48px;
+}
+.editorial-books {
+  right: 9%;
+}
+.editorial-books img {
+  height: 250px;
+  width: 172px;
+}
+.editorial-copy {
+  max-width: 52%;
+}
+.reading-quote > p {
+  font-size: 12px;
+}
+.promise-bar small,
+.footer-grid .footer-note,
+.footer-bottom {
+  font-size: 12px;
+}
+.footer-grid {
+  gap: 40px;
+}
+.footer-grid > div > a:not(.logo) {
+  font-size: 14px;
+  line-height: 1.8;
+}
+.footer-grid h4 {
+  font-size: 14px;
+  line-height: 1.8;
+}
+.announcement {
+  font-size: 12px;
+}
+.nav-inner {
+  gap: 28px;
+  font-size: 14px;
+}
+.nav-inner .nav-track {
+  font-size: 12px;
+}
+.nav-sale span {
+  font-size: 10px;
+}
+.header-search input {
+  font-size: 14px;
+}
+.shelf-caption > a {
+  font-size: 24px;
+}
+.catalog-count small {
+  font-size: 12px;
+}
+.catalog-sidebar {
+  font-size: 14px;
+}
+.catalog-sidebar legend {
+  font-size: 14px;
+  margin-bottom: 18px;
+}
+.radio-label {
+  font-size: 14px;
+  line-height: 1.9;
+  align-items: flex-start;
+}
+.radio-label > input {
+  margin-top: 6px;
+  min-width: 14px;
+  height: 14px;
+}
+.catalog-layout {
+  grid-template-columns: 235px 1fr;
+  gap: 35px;
+}
+.catalog-search {
+  max-width: 560px;
+}
+.catalog-search .text-button {
+  font-size: 13px;
+}
+.catalog-sidebar .sidebar-note p {
+  font-size: 17px;
+}
+.sidebar-note p em {
+  font-size: 16px;
+}
+.catalog-results .book-price strong {
+  font-size: 16px;
+}
+.catalog-results .book-price del {
+  font-size: 12px;
+}
+.product-info h1 {
+  font-size: 29px;
+}
+.product-info > .eyebrow {
+  font-size: 12px;
+}
+.product-price-panel > p,
+.product-rating small,
+.gallery-caption {
+  font-size: 12px;
+}
+.product-rating b {
+  font-size: 13px;
+}
+.product-promises > span {
+  font-size: 12px;
+}
+.product-meta {
+  gap: 17px;
+}
+.product-meta b {
+  font-size: 14px;
+}
+.modal .product-info h1 {
+  font-size: 25px;
+}
+.modal .product-meta > p,
+.modal .product-meta b {
+  font-size: 14px;
+}
+.modal .product-rating small {
+  font-size: 12px;
+}
+.modal .product-info .add-button {
+  font-size: 14px;
+}
+.modal .product-price-panel strong {
+  font-size: 29px;
+}
+.spec-table {
+  font-size: 14px;
+}
+.tab-panel .source-link {
+  font-size: 14px;
+}
+.tab-panel h3 {
+  font-size: 24px;
+}
+.cart-item-copy h3 {
+  font-size: 14px;
+}
+.cart-item-copy > p:not(.book-category) {
+  font-size: 12px;
+}
+.cart-item-copy > strong,
+.cart-item-actions > b {
+  font-size: 14px;
+}
+.cart-item-actions .quantity-control span {
+  font-size: 14px;
+}
+.shipping-progress p {
+  font-size: 14px;
+}
+.order-summary h2 {
+  font-size: 23px;
+}
+.order-summary > div:not(.checkout-items) {
+  font-size: 14px;
+}
+.order-summary > p,
+.order-summary .summary-footnote,
+.order-summary .small {
+  font-size: 12px;
+}
+.order-summary > .text-button {
+  font-size: 13px;
+}
+.checkout-items > div > span,
+.checkout-items small {
+  font-size: 12px;
+}
+.checkout-items > div > b {
+  font-size: 13px;
+}
+.checkout-items img {
+  width: 45px;
+  height: 62px;
+}
+.form-section > p,
+.checkout-form .underlined-link {
+  font-size: 14px;
+}
+.checkout-method b {
+  font-size: 14px;
+}
+.checkout-method p {
+  font-size: 12px;
+}
+.auth-form > .eyebrow {
+  font-size: 12px;
+}
+.auth-form > .muted {
+  font-size: 14px;
+}
+.auth-form label,
+.auth-form input,
+.auth-switch,
+.auth-switch .text-button {
+  font-size: 14px;
+}
+.auth-illustration > span {
+  font-size: 12px;
+}
+.auth-illustration > p {
+  font-size: 16px;
+}
+.account-tile p {
+  font-size: 14px;
+}
+.order-card-head b {
+  font-size: 14px;
+}
+.order-card-head span:not(.status-pill) {
+  font-size: 12px;
+}
+.order-items a,
+.order-items b {
+  font-size: 14px;
+}
+.order-items p {
+  font-size: 12px;
+}
+.order-card-foot > span {
+  font-size: 14px;
+}
+.order-card-foot .button {
+  font-size: 14px;
+}
+.order-timeline > div > p {
+  font-size: 14px;
+}
+.order-success > p:last-child {
+  font-size: 16px;
+}
+.delivery-address h3 {
+  font-size: 17px;
+}
+.delivery-address p,
+.delivery-address b {
+  font-size: 14px;
+}
+.order-success .eyebrow {
+  font-size: 12px;
+}
+.info-page > .eyebrow {
+  font-size: 12px;
+}
+.status-pill {
+  font-size: 12px;
+}
+.breadcrumbs {
+  font-size: 12px;
+}
+.admin-app {
+  font-size: 16px;
+}
+.admin-sidebar {
+  width: 255px;
+}
+.admin-main {
+  margin-left: 255px;
+}
+.admin-sidebar nav > a {
+  font-size: 14px;
+}
+.sidebar-caption,
+.admin-brand > span,
+.admin-security span,
+.admin-profile small,
+.admin-footer {
+  font-size: 12px;
+  letter-spacing: 0.5px;
+}
+.admin-security b,
+.admin-sidebar-bottom > a,
+.admin-sidebar-bottom > button,
+.admin-header > div:first-of-type,
+.admin-profile b,
+.admin-date,
+.admin-page-heading .button,
+.admin-table-toolbar > .button,
+.admin-table-toolbar > select,
+.admin-search > input,
+.table-link,
+.table-category,
+.table-book b,
+.table-actions .icon-button,
+.small-button,
+.admin-status-tabs > button,
+.admin-order-address p,
+.admin-order-address h4,
+.admin-order-address b,
+.admin-order-columns .order-items a,
+.admin-order-workflow > p,
+.workflow-actions .button,
+.workflow-confirm > p,
+.workflow-confirm .button,
+.book-editor-form label,
+.book-editor-form input,
+.book-editor-form select,
+.book-editor-form textarea,
+.book-editor-form .checkbox-field,
+.book-editor-form .modal-actions .button,
+.stock-form label,
+.stock-form input,
+.stock-form select,
+.stock-form textarea {
+  font-size: 14px;
+}
+.admin-page-heading p:not(.eyebrow),
+.panel-heading p,
+.admin-empty p,
+.editor-intro > p,
+.admin-login-note,
+.admin-login-page > p {
+  font-size: 14px;
+}
+.admin-page-heading .eyebrow {
+  font-size: 12px;
+}
+.admin-page-heading h1 {
+  font-size: 28px;
+}
+.admin-brand {
+  padding: 28px 24px;
+}
+.admin-brand > span {
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+.sidebar-caption {
+  font-size: 11px;
+  padding-top: 26px;
+}
+.admin-security {
+  gap: 9px;
+  padding: 12px 10px;
+}
+.admin-security b {
+  font-size: 13px;
+}
+.admin-security span {
+  font-size: 11px;
+}
+.admin-security > svg {
+  flex-shrink: 0;
+}
+.admin-header > div:first-of-type {
+  font-size: 13px;
+}
+.admin-profile b {
+  font-size: 13px;
+}
+.admin-profile small {
+  font-size: 12px;
+}
+.admin-page-heading .button,
+.admin-page-heading .heading-actions .button {
+  font-size: 14px;
+}
+.admin-metrics {
+  gap: 16px;
+}
+.metric-card {
+  padding: 20px;
+}
+.metric-card > div > span:first-child {
+  font-size: 14px;
+  max-width: 125px;
+}
+.metric-card > strong {
+  font-size: 28px;
+}
+.metric-card > p {
+  font-size: 12px;
+  line-height: 1.8;
+}
+.metric-icon {
+  width: 34px;
+  height: 34px;
+}
+.panel-heading h2 {
+  font-size: 17px;
+}
+.panel-heading p {
+  font-size: 12px;
+  line-height: 1.9;
+}
+.chart-legend,
+.chart-grid-lines,
+.chart-bar-column > small {
+  font-size: 12px;
+}
+.chart-grid-lines {
+  max-width: 90px;
+}
+.zero-chart-label {
+  font-size: 14px;
+  max-width: 300px;
+}
+.category-stat > div:first-child,
+.category-stat b {
+  font-size: 13px;
+}
+.category-stat {
+  margin-bottom: 18px;
+}
+.revenue-chart {
+  height: 240px;
+}
+.dashboard-categories {
+  padding-bottom: 8px;
+}
+.admin-table {
+  font-size: 14px;
+}
+.admin-table th {
+  font-size: 12px;
+  padding: 15px 19px;
+}
+.admin-table td {
+  font-size: 14px;
+  padding: 17px 19px;
+}
+.admin-table td > b {
+  font-size: 14px;
+}
+.admin-table td > small,
+.table-book small {
+  font-size: 12px;
+}
+.admin-table .status-pill {
+  font-size: 12px;
+}
+.table-book {
+  min-width: 280px;
+  max-width: 350px;
+  gap: 13px;
+}
+.table-book > img {
+  width: 42px;
+  height: 60px;
+}
+.table-book b {
+  font-size: 14px;
+}
+.table-book small {
+  font-size: 11px;
+}
+.featured-tag {
+  font-size: 10px;
+}
+.stock-badge {
+  font-size: 12px;
+}
+.table-category {
+  font-size: 13px;
+  min-width: 95px;
+}
+.table-actions {
+  gap: 3px;
+}
+.table-actions .icon-button {
+  width: 31px;
+  height: 32px;
+}
+.table-footer {
+  font-size: 12px;
+}
+.admin-table-toolbar {
+  gap: 12px;
+}
+.admin-search {
+  max-width: 430px;
+  padding-block: 12px;
+}
+.admin-search > input {
+  font-size: 14px;
+}
+.admin-table-toolbar > select {
+  font-size: 13px;
+  max-width: 190px;
+  padding-block: 12px;
+}
+.admin-table-toolbar > .checkbox-field {
+  font-size: 13px;
+}
+.admin-quick-actions a {
+  font-size: 14px;
+}
+.admin-empty h3 {
+  font-size: 18px;
+}
+.admin-empty .button {
+  font-size: 14px;
+}
+.admin-status-tabs > button {
+  font-size: 13px;
+}
+.admin-status-tabs > button > span {
+  font-size: 12px;
+}
+.admin-order-meta p {
+  font-size: 13px;
+}
+.admin-order-meta .status-pill {
+  font-size: 12px;
+}
+.admin-order-columns h3 {
+  font-size: 17px;
+}
+.admin-order-address p,
+.admin-order-address h4 {
+  font-size: 14px;
+}
+.admin-order-address b {
+  font-size: 15px;
+}
+.admin-order-workflow h3 {
+  font-size: 16px;
+}
+.admin-order-workflow > p {
+  font-size: 13px;
+}
+.workflow-confirm > p {
+  font-size: 14px;
+}
+.order-costs > p {
+  font-size: 14px;
+}
+.order-costs strong {
+  font-size: 22px;
+}
+.inventory-summary > div > span {
+  font-size: 13px;
+}
+.inventory-summary strong {
+  font-size: 25px;
+}
+.inventory-title,
+.mono,
+.audit-detail {
+  font-size: 12px;
+}
+.admin-count-badge {
+  font-size: 14px;
+}
+.customer-cell b {
+  font-size: 14px;
+}
+.stock-book-summary b {
+  font-size: 14px;
+}
+.stock-book-summary p,
+.stock-result {
+  font-size: 14px;
+}
+.stock-result strong {
+  font-size: 18px;
+}
+.editor-intro > span,
+.editor-image-preview span {
+  font-size: 12px;
+}
+.admin-login-note {
+  font-size: 12px;
+}
+.admin-back {
+  font-size: 14px;
+}
+.admin-footer {
+  font-size: 12px;
+}
+@media (min-width: 1600px) {
+  .admin-sidebar {
+    width: 270px;
+  }
+  .admin-main {
+    margin-left: 270px;
+  }
+}
+@media (max-width: 1200px) {
+  .nav-inner {
+    gap: 22px;
+    font-size: 13px;
+  }
+  .nav-inner .nav-track {
+    display: none;
+  }
+  .category-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  .category-card {
+    flex-direction: row;
+    text-align: left;
+    padding: 22px 17px;
+    gap: 13px;
+  }
+  .category-card h3 {
+    min-height: 0;
+    justify-content: flex-start;
+  }
+  .category-card p {
+    margin-top: 5px;
+  }
+  .editorial-books {
+    right: 5%;
+  }
+  .editorial-books img {
+    height: 230px;
+    width: 158px;
+  }
+  .footer-grid {
+    gap: 30px;
+  }
+  .admin-metrics {
+    grid-template-columns: 1fr 1fr;
+  }
+  .admin-search {
+    max-width: none;
+    flex-basis: 100%;
+  }
+  .admin-table-toolbar {
+    flex-wrap: wrap;
+  }
+  .admin-table-toolbar > select {
+    max-width: none;
+    flex: 1;
+  }
+  .dashboard-middle {
+    grid-template-columns: 1fr;
+  }
+  .dashboard-categories {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 15px;
+  }
+  .dashboard-categories > .panel-heading {
+    grid-column: 1/-1;
+  }
+  .admin-date {
+    font-size: 12px;
+  }
+  .admin-table {
+    min-width: 780px;
+  }
+  .admin-header {
+    padding-inline: 25px;
+  }
+  .admin-content {
+    padding: 28px 25px;
+  }
+}
+@media (max-width: 1000px) {
+  .header-inner {
+    gap: 22px;
+  }
+  .header-actions {
+    gap: 8px;
+  }
+  .category-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .category-card {
+    flex-direction: column;
+    text-align: center;
+  }
+  .category-card h3 {
+    justify-content: center;
+  }
+  .editorial-copy {
+    max-width: 52%;
+  }
+  .editorial-books {
+    right: 3%;
+  }
+  .editorial-books img {
+    height: 210px;
+    width: 144px;
+  }
+  .catalog-layout {
+    grid-template-columns: 210px 1fr;
+    gap: 25px;
+  }
+  .admin-sidebar {
+    width: 225px;
+  }
+  .admin-main {
+    margin-left: 225px;
+  }
+  .admin-sidebar nav > a {
+    font-size: 13px;
+  }
+  .admin-brand .logo {
+    font-size: 25px;
+  }
+  .admin-brand > span {
+    font-size: 10px;
+  }
+  .admin-security span {
+    font-size: 10px;
+  }
+  .admin-security b {
+    font-size: 12px;
+  }
+  .admin-page-heading .heading-actions {
+    flex-wrap: wrap;
+  }
+  .admin-date {
+    padding: 10px;
+    font-size: 12px;
+  }
+  .admin-page-heading {
+    flex-wrap: wrap;
+  }
+  .admin-profile > span:last-child {
+    display: none;
+  }
+  .modal .product-promises {
+    flex-direction: column;
+  }
+  .auth-form {
+    padding: 35px;
+  }
+  .hero-doodle {
+    right: 10%;
+  }
+  .hero-intro h1 {
+    font-size: 45px;
+  }
+  .book-grid.home-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .home-grid > .book-card:nth-last-child(-n + 2) {
+    display: none;
+  }
+}
+@media (max-width: 760px) {
+  .header-search input {
+    font-size: 14px;
+  }
+  .hero-intro > p {
+    font-size: 16px;
+    max-width: 500px;
+  }
+  .hero-detail {
+    font-size: 12px;
+  }
+  .shelf-heading {
+    gap: 12px;
+  }
+  .shelf-label {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+  .shelf-hint {
+    font-size: 11px;
+    max-width: 170px;
+  }
+  .shelf-controls > span {
+    max-width: 180px;
+  }
+  .shelf-controls,
+  .shelf-controls .text-button {
+    font-size: 12px;
+  }
+  .shelf-dots {
+    margin-left: 0;
+  }
+  .category-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .category-card {
+    flex-direction: row;
+    text-align: left;
+    padding: 20px 15px;
+  }
+  .category-card h3 {
+    justify-content: flex-start;
+  }
+  .category-card:last-child {
+    grid-column: 1/-1;
+  }
+  .book-grid.home-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .home-grid > .book-card:nth-last-child(-n + 2) {
+    display: block;
+  }
+  .book-card-title {
+    font-size: 15px;
+    min-height: 52px;
+  }
+  .book-price strong {
+    font-size: 16px;
+  }
+  .book-price del {
+    font-size: 12px;
+  }
+  .book-category,
+  .book-author,
+  .book-rating {
+    font-size: 12px;
+  }
+  .quick-add {
+    font-size: 13px;
+    padding: 10px;
+  }
+  .book-card-image img {
+    height: 76%;
+  }
+  .catalog-layout {
+    grid-template-columns: 1fr;
+  }
+  .catalog-results .book-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .catalog-results .book-price strong {
+    font-size: 16px;
+  }
+  .catalog-results .book-price del {
+    font-size: 12px;
+  }
+  .catalog-sidebar .radio-label {
+    font-size: 14px;
+  }
+  .catalog-toolbar .sort-label {
+    font-size: 13px;
+  }
+  .catalog-toolbar .sort-label select {
+    font-size: 13px;
+  }
+  .filter-toggle {
+    font-size: 14px;
+  }
+  .section-top h2 {
+    font-size: 27px;
+    max-width: 440px;
+  }
+  .section-top .underlined-link {
+    font-size: 13px;
+    max-width: 130px;
+  }
+  .section-top .eyebrow {
+    font-size: 11px;
+  }
+  .editorial-copy {
+    max-width: 65%;
+  }
+  .editorial-copy h2 {
+    font-size: 32px;
+  }
+  .editorial-copy > p {
+    font-size: 14px;
+  }
+  .editorial-copy > .eyebrow {
+    font-size: 11px;
+  }
+  .editorial-copy .button {
+    font-size: 13px;
+  }
+  .editorial-books {
+    right: -60px;
+    opacity: 0.8;
+  }
+  .editorial-books img {
+    height: 200px;
+    width: 137px;
+  }
+  .promise-bar {
+    gap: 15px;
+    flex-wrap: wrap;
+    justify-content: flex-start;
+  }
+  .promise-bar b {
+    font-size: 14px;
+  }
+  .promise-bar small {
+    font-size: 12px;
+  }
+  .footer-grid h4 {
+    font-size: 14px;
+  }
+  .footer-grid > div > a:not(.logo) {
+    font-size: 14px;
+  }
+  .footer-grid p {
+    font-size: 16px;
+  }
+  .product-info h1 {
+    font-size: 28px;
+  }
+  .product-author,
+  .product-meta > p,
+  .product-meta b {
+    font-size: 14px;
+  }
+  .product-info .add-button,
+  .product-layout .buy-button {
+    font-size: 14px;
+  }
+  .product-promises > span {
+    font-size: 12px;
+  }
+  .product-rating small {
+    font-size: 12px;
+  }
+  .tab-buttons > button {
+    font-size: 14px;
+  }
+  .spec-table {
+    font-size: 14px;
+  }
+  .tab-panel {
+    font-size: 16px;
+  }
+  .cart-item-copy h3 {
+    font-size: 14px;
+  }
+  .cart-item-copy > strong,
+  .cart-item-actions > b {
+    font-size: 14px;
+  }
+  .cart-item-copy > p:not(.book-category) {
+    font-size: 12px;
+  }
+  .cart-item-actions .quantity-control span {
+    font-size: 14px;
+  }
+  .order-summary h2 {
+    font-size: 23px;
+  }
+  .order-summary > div:not(.checkout-items) {
+    font-size: 14px;
+  }
+  .checkout-form label,
+  .checkout-form input,
+  .checkout-form textarea {
+    font-size: 14px;
+  }
+  .checkout-method b {
+    font-size: 14px;
+  }
+  .checkout-method p {
+    font-size: 12px;
+  }
+  .auth-form h1 {
+    font-size: 28px;
+  }
+  .auth-form > .eyebrow {
+    font-size: 11px;
+  }
+  .auth-form > .muted {
+    font-size: 14px;
+  }
+  .auth-form label,
+  .auth-form input,
+  .auth-form .button {
+    font-size: 14px;
+  }
+  .auth-switch,
+  .auth-switch .text-button {
+    font-size: 14px;
+  }
+  .account-tile p {
+    font-size: 14px;
+  }
+  .order-card-head b {
+    font-size: 14px;
+  }
+  .order-card-head .status-pill {
+    font-size: 12px;
+  }
+  .order-items a,
+  .order-items b {
+    font-size: 14px;
+  }
+  .order-items p {
+    font-size: 12px;
+  }
+  .order-card-foot > span,
+  .order-card-foot .button {
+    font-size: 14px;
+  }
+  .order-card-foot strong {
+    font-size: 18px;
+  }
+  .order-timeline > div > p {
+    font-size: 12px;
+  }
+  .order-success > p:last-child {
+    font-size: 16px;
+  }
+  .order-detail-heading .eyebrow {
+    font-size: 12px;
+  }
+  .order-detail-heading .status-pill {
+    font-size: 12px;
+  }
+  .delivery-address p,
+  .delivery-address b {
+    font-size: 14px;
+  }
+  .info-page p {
+    font-size: 16px;
+  }
+  .info-page > .eyebrow {
+    font-size: 12px;
+  }
+  .modal .product-info h1 {
+    font-size: 25px;
+  }
+  .modal .product-meta > p,
+  .modal .product-meta b {
+    font-size: 14px;
+  }
+  .modal .product-promises {
+    flex-direction: row;
+  }
+  .admin-sidebar {
+    width: 255px;
+  }
+  .admin-main {
+    margin-left: 0;
+  }
+  .admin-brand .logo {
+    font-size: 28px;
+  }
+  .admin-sidebar nav > a {
+    font-size: 14px;
+  }
+  .admin-sidebar-bottom > a,
+  .admin-sidebar-bottom > button {
+    font-size: 14px;
+  }
+  .admin-security b {
+    font-size: 13px;
+  }
+  .admin-security span {
+    font-size: 12px;
+  }
+  .admin-header {
+    padding: 0 18px;
+  }
+  .admin-header > div:first-of-type {
+    font-size: 12px;
+  }
+  .admin-header > div:first-of-type > span {
+    display: none;
+  }
+  .admin-header > div:first-of-type > i {
+    display: none;
+  }
+  .admin-content {
+    padding: 25px 18px;
+  }
+  .admin-page-heading h1 {
+    font-size: 27px;
+  }
+  .admin-page-heading p:not(.eyebrow) {
+    font-size: 14px;
+    max-width: 100%;
+  }
+  .admin-page-heading .eyebrow {
+    font-size: 12px;
+  }
+  .admin-date {
+    font-size: 12px;
+    padding: 10px;
+  }
+  .admin-page-heading .heading-actions .button {
+    font-size: 14px;
+  }
+  .metric-card {
+    padding: 18px;
+  }
+  .metric-card > div > span:first-child {
+    font-size: 13px;
+  }
+  .metric-card > strong {
+    font-size: 26px;
+  }
+  .metric-card > p {
+    font-size: 12px;
+  }
+  .panel-heading h2 {
+    font-size: 17px;
+  }
+  .panel-heading p {
+    font-size: 12px;
+  }
+  .panel-heading .underlined-link {
+    font-size: 12px;
+  }
+  .dashboard-categories {
+    display: block;
+  }
+  .category-stat > div:first-child,
+  .category-stat b {
+    font-size: 14px;
+  }
+  .admin-search > input {
+    font-size: 14px;
+  }
+  .admin-table-toolbar > select {
+    font-size: 13px;
+  }
+  .table-footer {
+    font-size: 12px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .admin-status-tabs > button {
+    font-size: 13px;
+  }
+  .admin-quick-actions a {
+    font-size: 14px;
+  }
+  .inventory-summary > div > span {
+    font-size: 14px;
+  }
+  .inventory-summary strong {
+    font-size: 26px;
+  }
+  .admin-login-page .auth-form h1 {
+    font-size: 28px;
+  }
+  .admin-login-note,
+  .admin-back {
+    font-size: 12px;
+  }
+  .book-editor-form label,
+  .book-editor-form input,
+  .book-editor-form textarea,
+  .book-editor-form .modal-actions .button {
+    font-size: 14px;
+  }
+  .stock-book-summary b,
+  .stock-book-summary p,
+  .stock-form label,
+  .stock-form input,
+  .stock-form select,
+  .stock-form textarea {
+    font-size: 14px;
+  }
+  .stock-result {
+    font-size: 14px;
+  }
+  .stock-result strong {
+    font-size: 18px;
+  }
+  .admin-order-columns .order-items a,
+  .admin-order-detail .order-items b {
+    font-size: 14px;
+  }
+  .admin-order-address p,
+  .admin-order-address h4,
+  .workflow-confirm > p {
+    font-size: 14px;
+  }
+  .workflow-actions .button,
+  .workflow-confirm .button {
+    font-size: 14px;
+  }
+  .admin-footer {
+    font-size: 12px;
+  }
+}
+@media (max-width: 640px) {
+  .hero-intro {
+    padding-block: 32px 28px;
+  }
+  .hero-intro h1 {
+    font-size: 35px;
+    margin-block: 20px 18px;
+  }
+  .hero-intro > .eyebrow {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+  .hero-intro > p {
+    font-size: 14px;
+    max-width: 330px;
+  }
+  .hero-detail {
+    font-size: 11px;
+    gap: 7px;
+    flex-wrap: wrap;
+    line-height: 1.8;
+  }
+  .hero-doodle {
+    right: 1%;
+    top: 115px;
+  }
+  .shelf-hint {
+    display: none;
+  }
+  .shelf-label {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+  .shelf-controls {
+    font-size: 12px;
+    padding-bottom: 30px;
+  }
+  .shelf-controls > span {
+    font-size: 11px;
+    max-width: 150px;
+  }
+  .shelf-controls .text-button {
+    font-size: 11px;
+  }
+  .shelf-dots {
+    bottom: 4px;
+  }
+  .shelf-caption > a {
+    font-size: 19px;
+    line-height: 1.5;
+    max-height: 58px;
+  }
+  .shelf-caption > p {
+    font-size: 11px;
+    letter-spacing: 0.5px;
+  }
+  .shelf-caption > span,
+  .shelf-caption > span > a {
+    font-size: 12px;
+  }
+  .shelf-bottom {
+    min-height: 130px;
+  }
+  .shelf-bottom > .circle-button {
+    width: 30px;
+    height: 30px;
+  }
+  .category-section {
+    padding-block: 43px;
+  }
+  .section-top {
+    display: block;
+    margin-bottom: 25px;
+  }
+  .section-top .eyebrow {
+    font-size: 11px;
+    letter-spacing: 0.7px;
+    margin-bottom: 12px;
+  }
+  .section-top h2 {
+    font-size: 25px;
+    max-width: 100%;
+  }
+  .section-top .underlined-link {
+    margin-top: 15px;
+    max-width: none;
+    font-size: 13px;
+    text-align: left;
+  }
+  .category-card {
+    flex-direction: column;
+    text-align: center;
+    padding: 20px 11px;
+  }
+  .category-card h3 {
+    font-size: 14px;
+    justify-content: center;
+    min-height: 40px;
+  }
+  .category-card p,
+  .category-card:last-child p {
+    font-size: 12px;
+  }
+  .category-card:last-child {
+    flex-direction: row;
+    justify-content: center;
+    gap: 20px;
+  }
+  .category-card:last-child h3 {
+    min-height: 0;
+  }
+  .category-card .category-icon {
+    width: 40px;
+    height: 40px;
+  }
+  .category-tabs button {
+    font-size: 14px;
+  }
+  .book-card-title {
+    font-size: 14px;
+    min-height: 50px;
+  }
+  .book-author,
+  .book-category {
+    font-size: 12px;
+    line-height: 1.8;
+  }
+  .book-price strong {
+    font-size: 16px;
+  }
+  .book-price del {
+    font-size: 12px;
+  }
+  .book-price {
+    gap: 5px;
+  }
+  .book-rating {
+    font-size: 12px;
+    gap: 4px;
+  }
+  .quick-add {
+    font-size: 12px;
+    padding: 8px;
+  }
+  .quick-add svg {
+    width: 14px;
+  }
+  .discount-badge {
+    font-size: 12px;
+  }
+  .editorial-banner {
+    padding: 30px 25px;
+    min-height: 400px;
+  }
+  .editorial-copy {
+    max-width: 90%;
+  }
+  .editorial-copy > .eyebrow {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+  .editorial-copy > p {
+    font-size: 14px;
+    max-width: 220px;
+  }
+  .editorial-copy .button {
+    font-size: 13px;
+    padding: 13px 16px;
+  }
+  .editorial-books {
+    right: -43px;
+    bottom: 33px;
+    opacity: 0.6;
+    pointer-events: none;
+  }
+  .editorial-books img {
+    height: 160px;
+    width: 110px;
+  }
+  .editorial-copy {
+    z-index: 2;
+  }
+  .reading-quote blockquote {
+    font-size: 20px;
+  }
+  .reading-quote blockquote em {
+    font-size: 18px;
+  }
+  .reading-quote > p {
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+  .promise-bar {
+    max-width: none;
+    display: grid;
+    grid-template-columns: 1fr;
+    padding-block: 30px;
+    gap: 25px;
+  }
+  .promise-bar > div {
+    justify-content: flex-start;
+    padding-left: 10px;
+  }
+  .promise-bar b {
+    font-size: 14px;
+  }
+  .promise-bar small {
+    font-size: 12px;
+  }
+  .footer-grid {
+    gap: 35px 25px;
+  }
+  .footer-grid h4 {
+    font-size: 14px;
+  }
+  .footer-grid > div > a:not(.logo) {
+    font-size: 14px;
+  }
+  .footer-grid > div:first-child > p {
+    font-size: 16px;
+  }
+  .footer-grid > div:last-child .footer-note {
+    font-size: 12px;
+  }
+  .footer-bottom {
+    font-size: 12px;
+    line-height: 2;
+    padding-block: 22px;
+  }
+  .footer-grid .footer-note {
+    font-size: 12px;
+  }
+  .catalog-page .page-heading {
+    align-items: flex-start;
+    gap: 15px;
+  }
+  .catalog-page .page-heading h1 {
+    font-size: 27px;
+  }
+  .page-heading p:not(.eyebrow) {
+    font-size: 14px;
+  }
+  .catalog-count {
+    font-size: 34px;
+  }
+  .catalog-count small {
+    font-size: 11px;
+    letter-spacing: 0.7px;
+  }
+  .catalog-toolbar .sort-label {
+    font-size: 12px;
+    gap: 5px;
+  }
+  .catalog-toolbar .sort-label select {
+    font-size: 12px;
+    padding-left: 8px;
+    max-width: 155px;
+  }
+  .catalog-search input {
+    font-size: 14px;
+  }
+  .catalog-search .text-button {
+    font-size: 12px;
+  }
+  .filter-toggle {
+    font-size: 14px;
+    padding: 10px;
+  }
+  .catalog-results .book-price strong {
+    font-size: 16px;
+  }
+  .catalog-results .book-price del {
+    font-size: 12px;
+  }
+  .product-info h1 {
+    font-size: 26px;
+  }
+  .product-rating {
+    flex-wrap: wrap;
+  }
+  .product-info .product-rating small {
+    font-size: 12px;
+  }
+  .product-meta b,
+  .product-meta p,
+  .product-author {
+    font-size: 14px;
+  }
+  .product-promises > span {
+    font-size: 12px;
+  }
+  .tab-buttons {
+    gap: 18px;
+  }
+  .tab-buttons > button {
+    font-size: 14px;
+    line-height: 1.8;
+  }
+  .tab-panel {
+    font-size: 16px;
+  }
+  .tab-panel h3 {
+    font-size: 23px;
+  }
+  .spec-table {
+    font-size: 14px;
+  }
+  .spec-table th,
+  .spec-table td {
+    padding: 12px 10px;
+  }
+  .commerce-page > .page-heading > svg {
+    display: none;
+  }
+  .cart-item {
+    grid-template-columns: 60px minmax(0, 1fr);
+    gap: 14px;
+  }
+  .cart-item > a {
+    align-self: start;
+  }
+  .cart-item img {
+    width: 60px;
+    height: 85px;
+  }
+  .cart-item-copy h3 {
+    font-size: 14px;
+    line-height: 1.75;
+    -webkit-line-clamp: 2;
+  }
+  .cart-item-copy > p:not(.book-category) {
+    font-size: 12px;
+  }
+  .cart-item-copy > strong {
+    font-size: 14px;
+  }
+  .cart-item-actions {
+    grid-column: 2;
+    flex-direction: row;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 15px;
+  }
+  .cart-item-actions > .icon-button {
+    order: 3;
+    margin-left: auto;
+  }
+  .cart-item-actions .quantity-control {
+    height: 34px;
+  }
+  .cart-item-actions .quantity-control button {
+    width: 29px;
+  }
+  .cart-item-actions .quantity-control span {
+    width: 22px;
+    font-size: 14px;
+  }
+  .cart-item-actions > b {
+    font-size: 14px;
+  }
+  .shipping-progress p {
+    font-size: 14px;
+  }
+  .shipping-progress svg {
+    margin-top: 3px;
+  }
+  .checkout-form input {
+    font-size: 16px;
+  }
+  .checkout-form label,
+  .checkout-form textarea {
+    font-size: 14px;
+  }
+  .checkout-method b {
+    font-size: 14px;
+  }
+  .checkout-method p {
+    font-size: 12px;
+  }
+  .form-section > p,
+  .checkout-form .underlined-link {
+    font-size: 14px;
+  }
+  .form-section h2 {
+    font-size: 18px;
+  }
+  .checkout-form .form-section > .small {
+    font-size: 14px;
+  }
+  .checkout-items > div > span {
+    font-size: 13px;
+  }
+  .checkout-items small {
+    font-size: 12px;
+  }
+  .checkout-items > div > b {
+    font-size: 13px;
+  }
+  .auth-form > .eyebrow {
+    font-size: 11px;
+  }
+  .auth-form > .muted {
+    font-size: 14px;
+  }
+  .auth-form label,
+  .auth-form input {
+    font-size: 16px;
+  }
+  .auth-form .button {
+    font-size: 14px;
+  }
+  .auth-switch,
+  .auth-switch .text-button {
+    font-size: 14px;
+  }
+  .order-card-head b {
+    font-size: 12px;
+    overflow-wrap: anywhere;
+  }
+  .order-card-head span:not(.status-pill) {
+    font-size: 12px;
+  }
+  .order-card-head .status-pill {
+    font-size: 11px;
+  }
+  .order-items a,
+  .order-items b {
+    font-size: 14px;
+  }
+  .order-items b {
+    white-space: normal;
+  }
+  .order-card-foot {
+    flex-wrap: wrap;
+  }
+  .order-card-foot > span,
+  .order-card-foot .button {
+    font-size: 14px;
+  }
+  .order-timeline > div > p {
+    font-size: 11px;
+  }
+  .order-detail-heading h2 {
+    font-size: 17px;
+  }
+  .order-detail-heading .status-pill {
+    font-size: 11px;
+  }
+  .order-success h1 {
+    font-size: 28px;
+  }
+  .order-success > p:last-child {
+    font-size: 16px;
+  }
+  .order-summary > p,
+  .order-summary .summary-footnote,
+  .order-summary .small {
+    font-size: 12px;
+  }
+  .modal .product-info h1 {
+    font-size: 25px;
+  }
+  .admin-table th {
+    font-size: 12px;
+  }
+  .admin-table td {
+    font-size: 14px;
+  }
+  .admin-table td > small {
+    font-size: 12px;
+  }
+  .admin-table .status-pill {
+    font-size: 12px;
+  }
+  .table-book b {
+    font-size: 14px;
+  }
+  .table-category {
+    font-size: 13px;
+  }
+  .metric-card {
+    padding: 16px;
+  }
+  .metric-card > div > span:first-child {
+    font-size: 12px;
+    max-width: 100px;
+  }
+  .metric-icon {
+    width: 27px;
+    height: 27px;
+  }
+  .metric-icon svg {
+    width: 16px;
+  }
+  .metric-card > strong {
+    font-size: 23px;
+    overflow-wrap: anywhere;
+  }
+  .metric-card > p {
+    font-size: 12px;
+  }
+  .admin-page-heading h1 {
+    font-size: 26px;
+  }
+  .admin-date {
+    font-size: 12px;
+  }
+  .table-footer {
+    font-size: 12px;
+  }
+  .book-editor-form .modal-actions .button {
+    font-size: 14px;
+    padding-inline: 12px;
+  }
+  .book-editor-form input,
+  .book-editor-form textarea,
+  .stock-form input,
+  .stock-form textarea,
+  .stock-form select {
+    font-size: 16px;
+  }
+  .admin-order-detail .order-items a,
+  .admin-order-detail .order-items b {
+    font-size: 14px;
+  }
+  .inventory-summary > div > span {
+    font-size: 14px;
+  }
+  .inventory-summary strong {
+    font-size: 26px;
+  }
+  .admin-status-tabs > button {
+    font-size: 13px;
+  }
+  .admin-login-page .auth-form h1 {
+    font-size: 28px;
+  }
+  .admin-login-note,
+  .admin-back {
+    font-size: 12px;
+  }
+  .admin-table-toolbar > .checkbox-field {
+    font-size: 13px;
+  }
+  .admin-table-toolbar > select {
+    font-size: 13px;
+  }
+  .admin-search > input {
+    font-size: 14px;
+  }
+}
+.order-timeline time,
+.order-activity time {
+  font-size: 0.82rem;
+  color: #5f5656;
+}
+.order-activity {
+  padding: 18px 22px;
+  margin: 14px 0 20px;
+  border: 1px solid #e9e0e0;
+  border-radius: 13px;
+  background: #fff;
+}
+.order-activity h3 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+.order-activity ol {
+  padding: 0;
+  margin: 0;
+  list-style: none;
+}
+.order-activity li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 4px 15px;
+  padding: 8px 0;
+}
+.order-activity li + li {
+  border-top: 1px solid #f0eaea;
+}

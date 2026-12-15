@@ -1,0 +1,75 @@
+name: Hon Viet CI/CD
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+    inputs:
+      deploy_demo:
+        description: Deploy this main commit to the demo server after CI
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Test and build
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: npm run build
+      - name: Package verified release
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+        run: bash scripts/package-release.sh hon-viet.tar.gz
+      - name: Upload verified release
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
+        uses: actions/upload-artifact@v7
+        with:
+          name: hon-viet-${{ github.sha }}
+          path: hon-viet.tar.gz
+          if-no-files-found: error
+
+  deploy:
+    name: Deploy demo
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/main' && inputs.deploy_demo
+    needs: verify
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    environment: demo
+    concurrency: hon-viet-demo
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: hon-viet-${{ github.sha }}
+      - name: Deploy over SSH
+        env:
+          DEMO_SSH_TARGET: ${{ vars.DEMO_SSH_TARGET }}
+          DEMO_SSH_KEY: ${{ secrets.DEMO_SSH_KEY }}
+          DEMO_KNOWN_HOSTS: ${{ secrets.DEMO_KNOWN_HOSTS }}
+        run: |
+          set -eu
+          [[ "$DEMO_SSH_TARGET" =~ ^[a-zA-Z0-9_][a-zA-Z0-9_.-]*@[a-zA-Z0-9][a-zA-Z0-9.-]*$ ]] || {
+            echo 'Set DEMO_SSH_TARGET to deploy-user@hostname.' >&2
+            exit 1
+          }
+          : "${DEMO_SSH_KEY:?Set DEMO_SSH_KEY in the demo environment}"
+          : "${DEMO_KNOWN_HOSTS:?Set DEMO_KNOWN_HOSTS in the demo environment}"
+          umask 077
+          ssh_dir=$(mktemp -d)
+          trap 'rm -f -- "$ssh_dir/key" "$ssh_dir/known_hosts"; rmdir -- "$ssh_dir"' EXIT
+          printf '%s\n' "$DEMO_SSH_KEY" > "$ssh_dir/key"
+          printf '%s\n' "$DEMO_KNOWN_HOSTS" > "$ssh_dir/known_hosts"
+          ssh -T -i "$ssh_dir/key" -o IdentitiesOnly=yes -o BatchMode=yes \
+            -o StrictHostKeyChecking=yes -o UserKnownHostsFile="$ssh_dir/known_hosts" \
+            "$DEMO_SSH_TARGET" "bash hon-viet/deploy-demo.sh $GITHUB_SHA" < hon-viet.tar.gz

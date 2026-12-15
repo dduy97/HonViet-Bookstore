@@ -1,0 +1,421 @@
+.motion-shelf {
+  --paper: #f1e9d9;
+  --shelf-ink: #332820;
+  color: var(--shelf-ink);
+  overflow: hidden;
+  background: radial-gradient(ellipse at 50% 56%, #fbf6eb, var(--paper) 75%);
+  border-block: 1px solid #b89a6b42;
+  padding-block: 20px 24px;
+}
+.shelf-toolbar,
+.shelf-navigation,
+.shelf-help {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 15px;
+}
+.shelf-toolbar h2 {
+  font: 500 19px var(--serif);
+  white-space: nowrap;
+}
+.shelf-genres {
+  display: flex;
+  max-width: 100%;
+  overflow: auto;
+  gap: 5px;
+  padding: 5px;
+  scrollbar-width: thin;
+}
+.shelf-genres button {
+  white-space: nowrap;
+  border: 1px solid #745c4745;
+  font-size: 12px;
+  border-radius: 3px;
+  padding: 7px 10px;
+}
+.shelf-genres button[aria-pressed='true'] {
+  background: #842d35;
+  color: white;
+  border-color: #842d35;
+}
+.shelf-count {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.shelf-stage {
+  position: relative;
+  height: clamp(270px, 32vw, 366px);
+  perspective: 1850px;
+  touch-action: pan-y;
+  user-select: none;
+  outline-offset: -5px;
+  margin: 12px auto 0;
+  max-width: 1580px;
+}
+.shelf-stage::before {
+  content: '';
+  position: absolute;
+  inset: auto 0 11% 0;
+  height: 14px;
+  pointer-events: none;
+  background: linear-gradient(180deg, #6b4e2920, transparent);
+  filter: blur(6px);
+}
+.shelf-scene {
+  position: absolute;
+  top: 52%;
+  left: 50%;
+  transform-style: preserve-3d;
+}
+.shelf-cuboid {
+  --height: clamp(210px, 26vw, 300px);
+  --edge: calc(var(--height) * 0.17);
+  --front: calc(var(--height) * 0.67);
+  position: absolute;
+  width: 0;
+  height: var(--height);
+  top: calc(var(--height) / -2);
+  transform-style: preserve-3d;
+  visibility: hidden;
+}
+.shelf-edge,
+.shelf-front,
+.shelf-paper {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  backface-visibility: hidden;
+  border-radius: 3px;
+}
+.shelf-edge {
+  width: var(--edge);
+  left: calc(var(--edge) / -2);
+  padding: 8px 4px;
+  transform: translateZ(calc(var(--front) / 2));
+  background: linear-gradient(90deg, #0006, transparent 16%, #0002 90%, #0005), var(--spine-color);
+  color: #fff4db;
+  border: 1px solid #1114;
+  box-shadow: 2px 12px 11px #42281039;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 7px;
+  overflow: hidden;
+  transition: translate 0.25s;
+}
+.shelf-edge:hover,
+.shelf-edge:focus-visible {
+  translate: 0 -7px;
+}
+.shelf-edge img {
+  height: 46px;
+  width: 100%;
+  object-fit: cover;
+  opacity: 0.86;
+  border-radius: 2px;
+}
+.shelf-edge > span {
+  writing-mode: vertical-rl;
+  display: block;
+  font: 500 15px var(--serif);
+  flex: 1;
+  min-height: 0;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.shelf-edge small {
+  max-width: 100%;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+  font-size: 8px;
+}
+.shelf-front {
+  display: grid;
+  width: var(--front);
+  left: calc(var(--front) / -2);
+  overflow: hidden;
+  transform: rotateY(90deg) translateZ(calc(var(--edge) / 2));
+  background: #f8f0de;
+  box-shadow: 0 22px 36px -9px #3d2a1d7a;
+  border: 1px solid #38261422;
+}
+.shelf-front img {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  object-fit: cover;
+  pointer-events: none;
+}
+.shelf-paper {
+  width: var(--front);
+  left: calc(var(--front) / -2);
+  transform: rotateY(-90deg) translateZ(calc(var(--edge) / 2));
+  pointer-events: none;
+  background: repeating-linear-gradient(90deg, #f6eedc 0 2px, #aa9577 3px, #f6eedc 4px);
+}
+.shelf-edge::after,
+.shelf-front::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: #1b100a;
+  opacity: var(--shade, 0);
+  pointer-events: none;
+}
+.shelf-front::after {
+  opacity: var(--cover-shade, 0.42);
+}
+.shelf-pointer {
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 3;
+  pointer-events: none;
+  visibility: hidden;
+}
+.shelf-pointer span {
+  display: grid;
+  place-items: center;
+  width: 67px;
+  height: 67px;
+  translate: -50% -50%;
+  background: #842d35;
+  color: white;
+  border: 1px solid #fff6;
+  border-radius: 50%;
+  font-size: 11px;
+}
+@media (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .shelf-stage:not(.dragging):has(a.shelf-front:hover) .shelf-pointer {
+    visibility: visible;
+  }
+  .shelf-stage:not(.dragging) a.shelf-front:hover {
+    cursor: none;
+  }
+}
+.shelf-stage.dragging,
+.shelf-stage.dragging * {
+  cursor: grabbing;
+}
+.shelf-caption-mask {
+  overflow: hidden;
+  position: relative;
+  flex: 1;
+  width: 100%;
+  text-align: center;
+  display: grid;
+  align-items: center;
+  min-height: 106px;
+}
+.shelf-reading {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+}
+.shelf-reading small,
+.shelf-reading span {
+  font-size: 12px;
+}
+.shelf-reading a {
+  font: 500 clamp(18px, 2.4vw, 30px) var(--serif);
+}
+.shelf-reading a:hover {
+  color: #842d35;
+}
+.shelf-help {
+  color: #6c5b4a;
+  font-size: 12px;
+  margin-top: 3px;
+}
+.shelf-help > span {
+  display: inline-flex;
+  gap: 6px;
+  align-items: center;
+}
+.shelf-help .text-button {
+  font-size: 12px;
+}
+.merchandising {
+  padding-block: 36px 0;
+  display: grid;
+  gap: 30px;
+}
+.flash-section,
+.best-section {
+  padding: 24px 28px 28px;
+  border: 1px solid #e9dfd6;
+  border-radius: 14px;
+  background: #fffaf5;
+}
+.best-section {
+  background: #f8faf5;
+  border-color: #e0e8db;
+}
+.merch-heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 22px;
+  margin-bottom: 20px;
+}
+.merch-heading h2 {
+  display: flex;
+  gap: 9px;
+  align-items: center;
+  font: 500 29px var(--serif);
+  color: #822c36;
+}
+.best-section .merch-heading h2 {
+  color: #304c3b;
+}
+.merch-heading a {
+  margin-left: auto;
+}
+.sale-timer {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  color: #673c39;
+  font-size: 12px;
+}
+.sale-timer b {
+  font-variant-numeric: tabular-nums;
+  border-radius: 6px;
+  color: #fff;
+  padding: 5px 10px;
+  background: #842d35;
+}
+.merch-note {
+  font-size: 13px;
+  color: #515e52;
+  margin: -4px 0 16px;
+}
+.merch-empty {
+  color: #5c5a52;
+  font-size: 14px;
+}
+.sales-count {
+  display: inline-block;
+  color: #506252;
+  font-size: 13px;
+  margin-block: 4px;
+}
+.sales-count small {
+  font-size: 12px;
+  color: #6b6157;
+}
+.product-info > .sales-count {
+  margin-block: 10px 0;
+}
+.book-sales-bar {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 100px;
+  background: linear-gradient(
+    90deg,
+    #d41b21 var(--book-sales-fill),
+    var(--book-sales-track, #efabaa) var(--book-sales-fill)
+  );
+  color: var(--book-sales-ink, #68141a);
+  font-size: 11px;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  line-height: 18px;
+  text-align: center;
+}
+.book-sales-bar-highlight {
+  position: absolute;
+  inset: 0;
+  color: #fff;
+  clip-path: inset(0 calc(100% - var(--book-sales-fill)) 0 0);
+}
+.book-sales-bar-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+.market-book-card .book-card-info {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+}
+.market-book-card .book-sales-bar {
+  margin-top: auto;
+}
+.market-book-card .book-price {
+  margin-bottom: 7px;
+}
+.ranked-book {
+  position: relative;
+  min-width: 0;
+}
+.book-rank {
+  position: absolute;
+  top: 44px;
+  left: 12px;
+  z-index: 2;
+  background: #2d4939;
+  color: #fff;
+  border-radius: 4px;
+  padding: 1px 8px;
+  font-size: 13px;
+}
+.book-description p + p {
+  margin-top: 1em;
+}
+.product-price-panel .sale-detail {
+  color: #94243c;
+  margin-bottom: 10px;
+}
+@media (max-width: 800px) {
+  .shelf-toolbar {
+    flex-wrap: wrap;
+  }
+  .shelf-genres {
+    order: 3;
+    width: 100%;
+  }
+  .shelf-help span {
+    max-width: 60%;
+  }
+  .flash-section,
+  .best-section {
+    padding: 18px;
+  }
+  .merch-heading a {
+    margin-left: 0;
+  }
+}
+@media (max-width: 460px) {
+  .shelf-stage {
+    height: 267px;
+  }
+  .shelf-cuboid {
+    --height: 205px;
+  }
+  .shelf-edge {
+    padding-inline: 2px;
+  }
+  .shelf-edge > span {
+    font-size: 12px;
+  }
+  .shelf-edge img {
+    height: 34px;
+  }
+  .flash-section,
+  .best-section {
+    padding: 15px;
+  }
+  .merch-heading h2 {
+    font-size: 23px;
+  }
+}

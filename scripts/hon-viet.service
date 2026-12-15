@@ -1,0 +1,18 @@
+[Unit]
+Description=Hon Viet demo
+After=network.target
+
+[Service]
+WorkingDirectory=%h/hon-viet/current
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=3001
+Environment=DATABASE_PATH=%h/hon-viet/shared/bookstore.sqlite
+Environment=UPLOAD_PATH=%h/hon-viet/shared/uploads
+ExecStart=/usr/bin/env node server/index.js
+Restart=on-failure
+RestartSec=3
+UMask=0077
+
+[Install]
+WantedBy=default.target

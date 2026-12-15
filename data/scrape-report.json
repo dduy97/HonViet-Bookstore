@@ -1,0 +1,62 @@
+{
+  "collectedAt": "2026-11-22T14:50:02.170Z",
+  "count": 100,
+  "target": 100,
+  "categories": [
+    [
+      "Văn học",
+      "van-hoc-trong-nuoc"
+    ],
+    [
+      "Tâm lý & Kỹ năng sống",
+      "tam-ly-ky-nang-song"
+    ],
+    [
+      "Kinh tế",
+      "kinh-te-chinh-tri-phap-ly"
+    ],
+    [
+      "Thiếu nhi",
+      "thieu-nhi"
+    ],
+    [
+      "Tiểu sử & Hồi ký",
+      "tieu-su-hoi-ky"
+    ]
+  ],
+  "failures": [
+    {
+      "url": "https://www.fahasa.com/series-48-nguyen-tac-chu-chot-cua-quyen-luc-tai-ban.html",
+      "error": "Missing required metadata: https://www.fahasa.com/series-48-nguyen-tac-chu-chot-cua-quyen-luc-tai-ban.html"
+    },
+    {
+      "url": "https://www.fahasa.com/seriesbook-index-series-id-74152.html",
+      "error": "Missing required metadata: https://www.fahasa.com/seriesbook-index-series-id-74152.html"
+    },
+    {
+      "url": "https://www.fahasa.com/seriesbook-index-series-id-104759.html",
+      "error": "Missing required metadata: https://www.fahasa.com/seriesbook-index-series-id-104759.html"
+    },
+    {
+      "url": "https://www.fahasa.com/seriesbook-index-series-id-94540.html",
+      "error": "Missing required metadata: https://www.fahasa.com/seriesbook-index-series-id-94540.html"
+    },
+    {
+      "url": "https://www.fahasa.com/series-tang-toc-ban-hang-bang-spin-tai-ban.html",
+      "error": "Missing required metadata: https://www.fahasa.com/series-tang-toc-ban-hang-bang-spin-tai-ban.html"
+    },
+    {
+      "url": "https://www.fahasa.com/series-chuyen-con-meo-day-hai-au-bay.html",
+      "error": "Missing required metadata: https://www.fahasa.com/series-chuyen-con-meo-day-hai-au-bay.html"
+    },
+    {
+      "url": "https://www.fahasa.com/series-tren-dinh-pho-wall-tai-ban.html",
+      "error": "Missing required metadata: https://www.fahasa.com/series-tren-dinh-pho-wall-tai-ban.html"
+    },
+    {
+      "url": "https://www.fahasa.com/series-nha-gia-kim-ban.html",
+      "error": "Missing required metadata: https://www.fahasa.com/series-nha-gia-kim-ban.html"
+    }
+  ],
+  "notes": "stock=30 is local seed inventory, not Fahasa inventory. Descriptions are short public metadata; missing fields are empty."
+}

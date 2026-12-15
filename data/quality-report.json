@@ -1,0 +1,339 @@
+{
+  "count": 100,
+  "uniqueIds": 100,
+  "categoryCounts": {
+    "Văn học": 21,
+    "Tâm lý & Kỹ năng sống": 20,
+    "Kinh tế": 20,
+    "Thiếu nhi": 18,
+    "Tiểu sử & Hồi ký": 21
+  },
+  "localCovers": 100,
+  "missingFields": [
+    {
+      "id": "8934974165569",
+      "title": "48 Nguyên Tắc Chủ Chốt Của Quyền Lực (Tái Bản)",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "9786045193327",
+      "title": "Người Thầy (Tái Bản)",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "8935244843545",
+      "title": "Trường Ca Achilles",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "8935380702508",
+      "title": "Sắc Lời Đắc Thế",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "FQ00007145",
+      "title": "Hệ Thống Tài Khoản Kế Toán (Sửa Đổi Theo Thông Tư Số 99/2025/TT-BTC)",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "9786320304653",
+      "title": "Hồi Ký Giáo Sư-Viện Sĩ-Thiếu Tướng-Anh Hùng Lao Động Trần Đại Nghĩa - Cuộc Đời Và Hành Trình Sự Nghiệp",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "8936225390027",
+      "title": "Stop Overthinking - Sống Tự Do, Không Âu Lo - 7 Bước Loại Bỏ Suy Nghĩ Tiêu Cực Và Bắt Đầu Suy Nghĩ Tích Cực",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "9786047957118",
+      "title": "Lập, Đọc, Phân Tích Và Kiểm Tra Báo Cáo Tài Chính (Cập Nhật Theo Thông Tư Số 99/2025/TT-BTC Ngày 27/10/2025)",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "8936203365672",
+      "title": "Hoàng Tử Bé - Với Minh Họa Của Chính Tác Giả - Bìa Vải",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "8935086855737",
+      "title": "Điệp Viên Hoàn Hảo X6 - Phạm Xuân Ẩn",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "8935212370189",
+      "title": "Hồ Điệp Và Kình Ngư",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "8935280400924",
+      "title": "Giao Tiếp Bất Bạo Động - Ngôn Ngữ Của Lòng Trắc Ẩn",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "9786044267975",
+      "title": "Notion Toàn Tập - Ứng Dụng AI Trong Quản Lý Dự Án Và Công Việc Hằng Ngày",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "9786043983241",
+      "title": "Hòn Tuyết Lăn - Những Triết Lý Sống Và Đầu Tư Vượt Thời Gian Của Warren Buffett (Tái Bản 2024)",
+      "fields": [
+        "supplier"
+      ]
+    },
+    {
+      "id": "8935244827972",
+      "title": "Tuổi Thơ Dữ Dội - Tập 1 (Tái Bản 2019)",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "8935086855720",
+      "title": "Điệp Viên Hoàn Hảo X6 - Phạm Xuân Ẩn - Bìa Cứng (Tái Bản 2022)",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "8935095632053",
+      "title": "Nhật Ký Trong Tù (Tái Bản)",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "8934974168010",
+      "title": "Những Quy Luật Của Bản Chất Con Người",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "8935244827989",
+      "title": "Tuổi Thơ Dữ Dội - Tập 2 (Tái Bản 2019)",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "8936225390492",
+      "title": "Phương Pháp Đặt Câu Hỏi Của Socrates - Khai Mở Tư Duy Phản Biện Và Hiểu Biết Sâu Sắc",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "8935325028731",
+      "title": "Dịch Vụ Vượt Mong Đợi - Unreasonable Hospitality",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "8935074133632",
+      "title": "Nghèo Là Vốn Liếng - Tặng Kèm Thẻ Cào",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "8935086855348",
+      "title": "Đi Tìm Lẽ Sống (Tái Bản 2022)",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "combo-8935244827972-8935244827989",
+      "title": "Combo Tuổi Thơ Dữ Dội - Tập 1 Và 2 (Tái Bản 2019) (Bộ 2 Tập)",
+      "fields": [
+        "pages",
+        "language"
+      ]
+    },
+    {
+      "id": "8934974178613",
+      "title": "Hạ Đỏ (Tái Bản 2022)",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "8935235250017",
+      "title": "Principles Life And Work - Các Nguyên Tắc Sống Và Làm Việc - Bìa Cứng",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "8935235241015",
+      "title": "Thư Cho Em",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "9786326062151",
+      "title": "Rèn Luyện IQ-EQ-CQ Cho Bé - Mẹ Hỏi Bé Trả Lời - Bé Thông Minh Học Cùng Mẹ - Dành Cho Bé 2-3 Tuổi - Bìa Cứng",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "8935244860320",
+      "title": "Who? K-Pop TWICE",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "9786043335712",
+      "title": "Phía Đông Vườn Địa Đàng",
+      "fields": [
+        "supplier"
+      ]
+    },
+    {
+      "id": "8935380702645",
+      "title": "Thiên Cơ - Secret",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "8935251421668",
+      "title": "Tăng Tốc Bán Hàng Bằng SPIN (Tái Bản 2024)",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "8934974170594",
+      "title": "Không Đến Một (Bìa Cam)",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "8935270702182",
+      "title": "Thời Khắc Tươi Đẹp (Bìa Cứng)",
+      "fields": [
+        "supplier",
+        "language"
+      ]
+    },
+    {
+      "id": "8935251416923",
+      "title": "Trên Đỉnh Phố Wall (Tái Bản 2021)",
+      "fields": [
+        "supplier"
+      ]
+    },
+    {
+      "id": "8935235249219",
+      "title": "Dám Bị Ghét (Tái Bản 2026)",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "8938539539581",
+      "title": "Quá Trẻ Để Chết - Hành Trình Nước Mỹ",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "8935235242661",
+      "title": "Khuyến Học (Tái Bản 2024)",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "8935278609193",
+      "title": "Toán Học Của Thịnh Vượng - Phép Tính Đơn Giản Để Đạt Được An Toàn Tài Chính",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "8935086851944",
+      "title": "Người Giàu Có Nhất Thành Babylon",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "8936072917255",
+      "title": "Bộ Chuyện Bốn Mùa \"Miền Dâu Dại\"",
+      "fields": [
+        "pages"
+      ]
+    },
+    {
+      "id": "8934974179672",
+      "title": "Harry Potter Và Hòn Đá Phù Thuỷ - Tập 1 (Tái Bản)",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "8935244856743",
+      "title": "Mẹ Hỏi Bé Trả Lời - Hỏi Đáp Rèn Trí Thông Minh (2-3 Tuổi) (Tái Bản 2021)",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "8935210307330",
+      "title": "Kể Chuyện Cuộc Đời Các Thiên Tài - Heinrich Hermann Robert Koch - Nhà Vi Trùng Học Tài Ba",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "9786044777481",
+      "title": "38 Bức Thư Rockefeller Viết Cho Con Trai",
+      "fields": [
+        "language"
+      ]
+    },
+    {
+      "id": "9786320210602",
+      "title": "Bậc Thầy Môi Giới Bất Động Sản",
+      "fields": [
+        "language"
+      ]
+    }
+  ],
+  "stockNote": "30 copies per product is seed stock belonging to this demo, not Fahasa stock."
+}
