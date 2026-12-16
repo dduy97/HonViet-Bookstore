@@ -1,3 +1,5 @@
+import { normalizePhone, validPhone, phoneMessage } from '../../server/phone.ts';
+import PhoneInput from './PhoneInput';
 import { useEffect, useId, useRef, useState, type FormEvent } from 'react';
 import { MapPin } from 'lucide-react';
 import { loadAddressData } from '../lib/delivery-destination';
@@ -107,9 +109,9 @@ export default function AddressEditor({
       return;
     }
     const fields = new FormData(event.currentTarget);
-    const phone = String(fields.get('phone') || '').replace(/[\s.-]/g, '');
-    if (!/^(0|\+84)[0-9]{9,10}$/.test(phone)) {
-      setError('Số điện thoại chưa đúng. Hãy dùng số bắt đầu bằng 0 hoặc +84.');
+    const phone = normalizePhone(String(fields.get('phone') || ''));
+    if (!validPhone(phone)) {
+      setError(phoneMessage);
       return;
     }
     const address = [street.trim(), ward?.name, district?.name].filter(Boolean).join(', ');
@@ -168,14 +170,7 @@ export default function AddressEditor({
         </label>
         <label>
           Số điện thoại
-          <input
-            name="phone"
-            defaultValue={initial?.phone}
-            type="tel"
-            autoComplete="tel"
-            required
-            maxLength={24}
-          />
+          <PhoneInput initial={initial?.phone} required />
         </label>
       </div>
       {checkout && (
@@ -210,7 +205,6 @@ export default function AddressEditor({
         <label>
           Tỉnh / Thành phố
           <select
-            size={inline ? 5 : undefined}
             required
             value={provinceCode}
             onChange={(e) => {
@@ -233,7 +227,6 @@ export default function AddressEditor({
           <label>
             Quận / Huyện
             <select
-              size={inline ? 5 : undefined}
               required
               value={districtCode}
               disabled={!province}
@@ -256,7 +249,6 @@ export default function AddressEditor({
         <label>
           Phường / Xã
           <select
-            size={inline ? 5 : undefined}
             required={!!wards?.length}
             disabled={!wards?.length}
             value={wardCode}

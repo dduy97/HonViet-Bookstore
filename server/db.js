@@ -68,6 +68,7 @@ export function openDatabase(filename = process.env.DATABASE_PATH || './data/boo
     CREATE TABLE IF NOT EXISTS categories (
       name TEXT PRIMARY KEY, name_key TEXT NOT NULL UNIQUE, created_at TEXT NOT NULL
     );
+    CREATE TABLE IF NOT EXISTS category_overrides (name TEXT PRIMARY KEY, current_name TEXT);
     CREATE TABLE IF NOT EXISTS book_reviews (
       book_id TEXT NOT NULL REFERENCES books(id), user_id TEXT NOT NULL REFERENCES users(id),
       rating INTEGER NOT NULL CHECK(rating BETWEEN 1 AND 5), body TEXT NOT NULL,

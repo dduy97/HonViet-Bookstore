@@ -6,6 +6,59 @@ import { Link } from 'react-router-dom';
 import type { Book } from '../types';
 import { Modal } from '../components/ui';
 import BookCategoryPicker from './BookCategoryPicker';
+import {
+  numberError,
+  validDimensions,
+  validPublicationYear,
+  type BookNumber,
+} from '../../server/book-fields.ts';
+
+function IntegerField({
+  name,
+  initial,
+  required = false,
+  placeholder,
+}: {
+  name: BookNumber;
+  initial?: number | string | null;
+  required?: boolean;
+  placeholder?: string;
+}) {
+  const [value, setValue] = useState(String(initial ?? ''));
+  const [warning, setWarning] = useState('');
+  const error = value ? numberError(name, value) : '';
+  return (
+    <>
+      <input
+        name={name}
+        type="text"
+        inputMode="numeric"
+        pattern="[0-9]+"
+        required={required}
+        placeholder={placeholder}
+        value={value}
+        aria-invalid={!!(error || warning)}
+        onChange={(e) => {
+          const next = e.target.value;
+          const invalid = /[^0-9]/.test(next);
+          const message = invalid ? 'Chỉ nhập chữ số từ 0 đến 9.' : '';
+          e.target.setCustomValidity(message || (next && numberError(name, next)));
+          setWarning(message);
+          if (!invalid) setValue(next);
+        }}
+        onBlur={(e) => {
+          setWarning('');
+          e.target.setCustomValidity(error);
+        }}
+      />
+      {(warning || error) && (
+        <small className="form-error" role="alert">
+          {warning || error}
+        </small>
+      )}
+    </>
+  );
+}
 const fields = [
   ['title', 'Tên sách', 'text'],
   ['author', 'Tác giả', 'text'],
@@ -16,8 +69,8 @@ const fields = [
   ['supplier', 'Nhà cung cấp', 'text'],
   ['translator', 'Người dịch', 'text'],
   ['publicationYear', 'Năm xuất bản', 'text'],
-  ['pages', 'Số trang', 'text'],
-  ['weight', 'Trọng lượng (gr)', 'text'],
+  ['pages', 'Số trang', 'number'],
+  ['weight', 'Trọng lượng (gr)', 'number'],
   ['dimensions', 'Kích thước', 'text'],
   ['format', 'Hình thức', 'text'],
   ['language', 'Ngôn ngữ', 'text'],
@@ -69,6 +122,29 @@ export default function BookEditor({
       featured: form.get('featured') === 'on',
     };
     try {
+      if (String(data.title).trim().length < 2) throw new Error('Tên sách cần ít nhất 2 ký tự.');
+      for (const field of [
+        'price',
+        'originalPrice',
+        'cost',
+        'threshold',
+        'pages',
+        'weight',
+      ] as const) {
+        if (data[field] === '' && ['cost', 'pages', 'weight'].includes(field)) continue;
+        const message = numberError(field, String(data[field]));
+        if (message) throw new Error(message);
+      }
+      const year = String(data.publicationYear).trim();
+      if (year && !validPublicationYear(year))
+        throw new Error(
+          'Nhập năm xuất bản theo dạng YYYY hoặc MM/YYYY, tối đa năm ' +
+            (new Date().getFullYear() + 1) +
+            '.',
+        );
+      const dimensions = String(data.dimensions).trim();
+      if (dimensions && dimensions !== book?.dimensions && !validDimensions(dimensions))
+        throw new Error('Kích thước cần 2 hoặc 3 số dương, ví dụ 20 x 14 x 2 cm.');
       if (!categories?.some(({ name }) => name === data.category))
         throw new Error('Vui lòng chọn danh mục sách hợp lệ.');
       if (source === 'file' && !file) throw new Error('Chọn một ảnh bìa trên máy.');
@@ -197,39 +273,46 @@ export default function BookEditor({
             <label key={name} className={name === 'title' ? 'full-width' : ''}>
               {label}
               {['title', 'price', 'originalPrice'].includes(name) && <span> *</span>}
-              <input
-                name={name}
-                type={type}
-                required={['title', 'price', 'originalPrice'].includes(name)}
-                min={type === 'number' ? 1 : undefined}
-                max={type === 'number' ? 100000000 : undefined}
-                maxLength={name === 'title' ? 300 : 150}
-                step={type === 'number' ? 1 : undefined}
-                defaultValue={book?.[name] || ''}
-              />
+              {type === 'number' ? (
+                <IntegerField
+                  name={name}
+                  initial={book?.[name]}
+                  required={name === 'price' || name === 'originalPrice'}
+                />
+              ) : (
+                <input
+                  name={name}
+                  type="text"
+                  required={name === 'title'}
+                  minLength={name === 'title' ? 2 : undefined}
+                  maxLength={
+                    name === 'title'
+                      ? 300
+                      : name === 'publicationYear'
+                        ? 7
+                        : ['sku', 'dimensions', 'format', 'language'].includes(name)
+                          ? 80
+                          : 150
+                  }
+                  placeholder={
+                    name === 'publicationYear'
+                      ? 'VD: 2025'
+                      : name === 'dimensions'
+                        ? 'VD: 20 x 14 x 2 cm'
+                        : undefined
+                  }
+                  defaultValue={book?.[name] || ''}
+                />
+              )}
             </label>
           ))}
           <label>
             Giá nhập mỗi cuốn (₫)
-            <input
-              type="number"
-              name="cost"
-              min={0}
-              max={100000000}
-              defaultValue={book?.cost ?? ''}
-              placeholder="Chưa có giá nhập"
-            />
+            <IntegerField name="cost" initial={book?.cost} placeholder="Chưa có giá nhập" />
           </label>
           <label>
             Cảnh báo khi tồn dưới (cuốn)
-            <input
-              type="number"
-              min={1}
-              max={100000}
-              name="threshold"
-              required
-              defaultValue={book?.threshold ?? 10}
-            />
+            <IntegerField name="threshold" required initial={book?.threshold ?? 10} />
           </label>
           <BookCategoryPicker
             categories={categories || []}

@@ -605,23 +605,6 @@
   grid-column: 1 / -1;
 }
 
-.address-inline-editor .editor-region select[size] {
-  min-height: 8rem;
-  width: 100%;
-  padding: 4px;
-  background: #fff;
-  appearance: auto;
-}
-
-.address-inline-editor .editor-region select[size] option {
-  padding: 6px 8px;
-  font-size: 14px;
-}
-
-.address-inline-editor .editor-region select[size]:disabled {
-  background: #f7f5f6;
-}
-
 @media (max-width: 510px) {
   .modal.side-drawer {
     border-radius: 0;

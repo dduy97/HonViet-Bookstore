@@ -3,15 +3,11 @@ import bcrypt from 'bcryptjs';
 import { z } from 'zod';
 import { requireOwner } from '../auth.js';
 import { audit, transaction } from '../db.js';
-import { registerSchema, validate } from '../validation.js';
+import { registerSchema, validate, optionalPhoneSchema } from '../validation.js';
 
 const fields = z.object({
   name: registerSchema.shape.name,
-  phone: z
-    .string()
-    .trim()
-    .regex(/^(?:|(?:\+84|0)[0-9]{9,10})$/, 'Số điện thoại không hợp lệ.')
-    .default(''),
+  phone: optionalPhoneSchema.default(''),
 });
 
 export function registerCustomerAdmin(router, db) {

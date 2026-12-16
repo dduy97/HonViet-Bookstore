@@ -2,7 +2,13 @@ import { Router, raw } from 'express';
 import { randomInt, randomUUID } from 'node:crypto';
 import { z } from 'zod';
 import { safeUser, GOOGLE_PASSWORD_MARKER } from '../auth.js';
-import { validate, loginSchema, registerSchema } from '../validation.js';
+import {
+  validate,
+  loginSchema,
+  registerSchema,
+  phoneSchema,
+  optionalPhoneSchema,
+} from '../validation.js';
 import { transaction } from '../db.js';
 import bcrypt from 'bcryptjs';
 import rateLimit from 'express-rate-limit';
@@ -22,10 +28,7 @@ function parseAvatarBody(req, res, next) {
 const addressSchema = z.object({
   label: name,
   recipient: name,
-  phone: z
-    .string()
-    .trim()
-    .regex(/^(?:\+84|0)[0-9]{9,10}$/),
+  phone: phoneSchema,
   city: name,
   address: z.string().trim().min(10).max(300),
 });
@@ -90,11 +93,7 @@ export function accountRoutes(db) {
     const data = validate(
       z.object({
         name,
-        phone: z
-          .string()
-          .trim()
-          .regex(/^(?:|(?:\+84|0)[0-9]{9,10})$/)
-          .default(previous?.phone || ''),
+        phone: optionalPhoneSchema.default(previous?.phone || ''),
         gender: z.enum(['', 'male', 'female', 'other']).default(previous?.gender || ''),
         birthday: z.union([z.iso.date(), z.literal('')]).default(previous?.birthday || ''),
       }),

@@ -1,6 +1,7 @@
 .customer-orders-page,
 .customer-order-detail {
   max-width: 1180px;
+  overflow-wrap: anywhere;
   padding-top: 28px;
   padding-bottom: 36px;
   color: #344054;
@@ -215,6 +216,7 @@
 .customer-order-main {
   min-width: 0;
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 18px;
 }
 .customer-order-detail .panel,
@@ -262,6 +264,7 @@
 }
 .customer-order-detail .order-summary > div {
   font-size: 13px;
+  flex-wrap: wrap;
   color: #667085;
   margin: 0;
   padding: 10px 0;
@@ -468,6 +471,12 @@
   }
   :is(.customer-orders-page, .customer-order-detail) .order-items > div > b {
     grid-column: 2;
+  }
+  :is(.customer-orders-page, .customer-order-detail) .order-items > div:not(:has(img)) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  :is(.customer-orders-page, .customer-order-detail) .order-items > div:not(:has(img)) > b {
+    grid-column: 1;
   }
   .customer-order-detail .panel,
   .customer-order-detail .order-summary {

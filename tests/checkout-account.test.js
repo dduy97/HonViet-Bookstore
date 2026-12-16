@@ -118,6 +118,17 @@ test('coupons, shipping quotes and private address management work through API',
       ).status,
       409,
     );
+    const tooLong = '09012345678';
+    const invalidOrder = await request(
+      '/orders',
+      'POST',
+      { ...input, customer: { ...customer, phone: tooLong } },
+      'reader',
+      { 'Idempotency-Key': randomUUID() },
+    );
+    assert.equal(invalidOrder.status, 400);
+    assert.match(invalidOrder.data.message, /10 chữ số/);
+    assert.equal(db.prepare('SELECT count(*) AS n FROM orders').get().n, 0);
     const key = randomUUID();
     const placed = await request('/orders', 'POST', input, 'reader', { 'Idempotency-Key': key });
     assert.equal(placed.status, 201);
@@ -186,8 +197,59 @@ test('coupons, shipping quotes and private address management work through API',
       address: customer.address,
     };
     assert.equal((await request('/account/addresses')).status, 401);
-    const saved = await request('/account/addresses', 'POST', entry, 'reader');
+    const badProfile = { name: customer.name, phone: tooLong };
+    assert.equal((await request('/account/profile', 'PATCH', badProfile, 'reader')).status, 400);
+    assert.equal(
+      (await request('/admin/customers/reader', 'PATCH', badProfile, 'admin')).status,
+      400,
+    );
+    assert.equal(
+      (
+        await request(
+          '/admin/customers',
+          'POST',
+          {
+            ...badProfile,
+            email: 'new@example.com',
+            password: 'Example-123456',
+          },
+          'admin',
+        )
+      ).status,
+      400,
+    );
+    for (const phone of [tooLong, '090123456', '+840901234567', '090123456a', '1901234567', '']) {
+      assert.equal(
+        (await request('/account/addresses', 'POST', { ...entry, phone }, 'reader')).status,
+        400,
+      );
+    }
+    const saved = await request(
+      '/account/addresses',
+      'POST',
+      { ...entry, phone: '+84 901 234 567' },
+      'reader',
+    );
     assert.equal(saved.status, 201);
+    assert.equal(
+      (
+        await request(
+          '/account/addresses/' + saved.data.id,
+          'PUT',
+          { ...entry, phone: tooLong },
+          'reader',
+        )
+      ).status,
+      400,
+    );
+    assert.equal(
+      (await request('/account/addresses', 'GET', undefined, 'reader')).data[0].phone,
+      customer.phone,
+    );
+    assert.equal(
+      (await request('/account/profile', 'PATCH', { ...badProfile, phone: '' }, 'reader')).status,
+      200,
+    );
     assert.equal((await request('/account/addresses', 'GET', undefined, 'other')).data.length, 0);
     assert.equal(
       (await request('/account/addresses/' + saved.data.id, 'PUT', entry, 'other')).status,

@@ -1672,7 +1672,7 @@
   flex: 1;
   min-width: 0;
 }
-.category-manager-list strong {
+.category-manager-list :is(strong, span) {
   overflow-wrap: anywhere;
 }
 .category-manager-list .category-child-row {
@@ -1681,7 +1681,7 @@
   border-left: 2px solid #f1d6d9;
 }
 .category-create-panel {
-  scroll-margin-top: 24px;
+  scroll-margin-top: 90px;
 }
 .category-manager-list span {
   color: #697386;
@@ -1733,7 +1733,11 @@
     flex-wrap: wrap;
     gap: 12px;
   }
+  .category-manager-list li > div {
+    flex-basis: 100%;
+  }
   .category-manager-list li {
+    gap: 8px;
     flex-wrap: wrap;
   }
   .category-manager-list .button {

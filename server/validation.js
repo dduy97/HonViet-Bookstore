@@ -1,4 +1,14 @@
+import { bookNumbers, numberError, validPublicationYear } from './book-fields.ts';
 import { z } from 'zod';
+import { normalizePhone, validPhone, phoneMessage } from './phone.ts';
+
+const normalizedPhone = z.string().max(32, phoneMessage).transform(normalizePhone);
+export const phoneSchema = normalizedPhone.refine(validPhone, phoneMessage);
+export const optionalPhoneSchema = normalizedPhone.refine(
+  (value) => !value || validPhone(value),
+  phoneMessage,
+);
+
 const string = (min, max) => z.string().trim().min(min).max(max);
 const passwordBytes = (value) => Buffer.byteLength(value, 'utf8') <= 72;
 export const loginSchema = z.object({
@@ -45,7 +55,7 @@ export const orderSchema = quoteSchema.omit({ city: true }).extend({
   paymentMethod: z.enum(['cod', 'qr']).default('cod'),
   customer: z.object({
     name: string(2, 80),
-    phone: z.string().regex(/^(?:\+84|0)[0-9]{9,10}$/),
+    phone: phoneSchema,
     email: z.union([z.email().max(254), z.literal('')]).default(''),
     address: string(10, 300),
     city: string(2, 80),
@@ -53,13 +63,21 @@ export const orderSchema = quoteSchema.omit({ city: true }).extend({
   expectedTotal: z.number().int().nonnegative().optional(),
   note: string(0, 500).default(''),
 });
+const amount = (field) => z.number().int().min(bookNumbers[field].min).max(bookNumbers[field].max);
+const measurement = (field) =>
+  string(0, 10)
+    .superRefine((value, ctx) => {
+      const error = value && numberError(field, value);
+      if (error) ctx.addIssue({ code: 'custom', message: error });
+    })
+    .default('');
 export const bookSchema = z
   .object({
     title: string(2, 300),
     category: string(2, 80),
     author: string(0, 150).default(''),
-    price: z.number().int().positive().max(100000000),
-    originalPrice: z.number().int().positive().max(100000000),
+    price: amount('price'),
+    originalPrice: amount('originalPrice'),
     image: z
       .string()
       .max(2000)
@@ -75,9 +93,14 @@ export const bookSchema = z
     supplier: string(0, 150).default(''),
     sku: string(0, 80).default(''),
     translator: string(0, 150).default(''),
-    publicationYear: string(0, 20).default(''),
-    pages: string(0, 30).default(''),
-    weight: string(0, 50).default(''),
+    publicationYear: string(0, 7)
+      .refine(
+        (v) => !v || validPublicationYear(v),
+        'Nhập năm xuất bản hợp lệ theo dạng YYYY hoặc MM/YYYY.',
+      )
+      .default(''),
+    pages: measurement('pages'),
+    weight: measurement('weight'),
     dimensions: string(0, 80).default(''),
     format: string(0, 80).default(''),
     language: string(0, 80).default(''),

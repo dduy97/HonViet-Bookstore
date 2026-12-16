@@ -76,7 +76,7 @@ Header `Idempotency-Key` là UUID ngẫu nhiên hoặc chuỗi 32–80 ký tự 
 }
 ```
 
-Response: `{ order, accessToken, repeated }`. Lần đầu `201`, gửi lại đúng key/payload `200`. `quantity` mỗi đầu sách tối đa 20 sau khi gộp dòng trùng. Số điện thoại không có dấu cách, bắt đầu `0` hoặc `+84`.
+Response: `{ order, accessToken, repeated }`. Lần đầu `201`, gửi lại đúng key/payload `200`. `quantity` mỗi đầu sách tối đa 20 sau khi gộp dòng trùng. Số điện thoại trong hồ sơ, sổ địa chỉ, thông tin khách hàng và đơn hàng được lưu theo dạng 10 chữ số, bắt đầu bằng `0` và chữ số thứ hai khác `0`. Ví dụ `+84 901 234 567` được chuyển thành `0901234567`. Số điện thoại bắt buộc khi lưu địa chỉ và đặt hàng.
 
 Để xem đơn khách: gửi `X-Order-Token: <accessToken>` tới `GET /orders/:id`. Tài khoản chủ đơn và admin được xem qua cookie. Không có quyền nhận `404`, tránh tiết lộ đơn có tồn tại hay không.
 

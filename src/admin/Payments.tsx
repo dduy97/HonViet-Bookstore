@@ -1,3 +1,4 @@
+import { orderLabels } from '../lib/order-labels';
 import { useState, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { QrCode, ShieldCheck, Save } from 'lucide-react';
@@ -23,6 +24,9 @@ const outcomes: Record<string, string> = {
 export default function Payments() {
   const { data, error, loading, reload } = useApi<PaymentConfig>('/payment-config');
   const transactions = useApi<Transfer[]>('/admin/payment-transactions');
+  const labels = orderLabels(
+    (transactions.data ?? []).flatMap((item) => (item.order_id ? [item.order_id] : [])),
+  );
   const [busy, setBusy] = useState(false);
   const [failure, setFailure] = useState('');
   const { toast } = useStore();
@@ -145,7 +149,7 @@ export default function Payments() {
                 <span>{outcomes[item.outcome] || item.outcome}</span>
                 {item.order_id && (
                   <Link to={`/admin/don-hang?order=${encodeURIComponent(item.order_id)}`}>
-                    {item.order_id}
+                    {labels.get(item.order_id)}
                   </Link>
                 )}
               </li>

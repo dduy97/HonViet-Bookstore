@@ -5,6 +5,23 @@ import { createServer, loadConfigFromFile } from 'vite';
 import { createApp } from '../server/app.js';
 import { openDatabase } from '../server/db.js';
 
+test('the demo proxy is opt-in and only trusts loopback connections', () => {
+  const db = openDatabase(':memory:');
+  const previous = process.env.TRUST_LOCAL_PROXY;
+  try {
+    delete process.env.TRUST_LOCAL_PROXY;
+    assert.equal(createApp(db).get('trust proxy'), false);
+    process.env.TRUST_LOCAL_PROXY = 'true';
+    const trust = createApp(db).get('trust proxy fn');
+    assert.equal(trust('127.0.0.1'), true);
+    assert.equal(trust('203.0.113.50'), false);
+  } finally {
+    if (previous === undefined) delete process.env.TRUST_LOCAL_PROXY;
+    else process.env.TRUST_LOCAL_PROXY = previous;
+    db.close();
+  }
+});
+
 test('Vite loads product styles from HTML and preserves the browser origin for authenticated mutations', async () => {
   const db = openDatabase(':memory:');
   const apiServer = createApp(db).listen(0, '127.0.0.1');
