@@ -8,11 +8,6 @@ export default function Cart() {
   const { cart, setQuantity, setCartSelection } = useStore();
   const chosen = cart.filter((item) => item.selected !== false);
   const allSelected = cart.length > 0 && chosen.length === cart.length;
-  const selectedQuantity = chosen.reduce((sum, item) => sum + item.quantity, 0);
-  const savings = chosen.reduce((sum, { book, quantity }) => {
-    const discount = Math.max(0, (book.originalPrice ?? book.price) - book.price);
-    return sum + discount * quantity;
-  }, 0);
   const subtotal = chosen.reduce((s, x) => s + x.book.price * x.quantity, 0);
   const shipping = subtotal >= 300000 ? 0 : 30000;
   return (
@@ -139,16 +134,6 @@ export default function Cart() {
           </div>
           <aside className="order-summary">
             <h2>Tóm tắt sách đã chọn</h2>
-            <div>
-              <span>Đã chọn</span>
-              <b>
-                {chosen.length} đầu sách · {selectedQuantity} cuốn
-              </b>
-            </div>
-            <div>
-              <span>Tiết kiệm so với giá bìa</span>
-              <b>{money(savings)}</b>
-            </div>
             <div>
               <span>Tạm tính</span>
               <b>{money(subtotal)}</b>
