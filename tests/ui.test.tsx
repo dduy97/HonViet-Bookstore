@@ -606,6 +606,51 @@ test('gallery switches thumbnails, opens a large image and closes its dialog', (
   assert.equal(view.queryByRole('dialog'), null);
 });
 
+test('cart counts selected copies and shows savings without deducting them twice', async (t) => {
+  t.mock.method(globalThis, 'fetch', async () => Response.json(null));
+  localStorage.setItem(
+    shopStorageKey('cart', null),
+    JSON.stringify([
+      { book: { ...books[0], originalPrice: 100000, price: 80000 }, quantity: 2 },
+      { book: { ...books[1], originalPrice: 100000, price: 100000 }, quantity: 1 },
+    ]),
+  );
+  const view = await act(async () =>
+    render(
+      <MemoryRouter>
+        <StoreProvider>
+          <Cart />
+        </StoreProvider>
+      </MemoryRouter>,
+    ),
+  );
+  const summary = within(view.getByRole('complementary'));
+  function check(count: string, savings: string, total: string) {
+    assert.ok(summary.getByText(count));
+    assert.equal(
+      summary
+        .getByText('Tiết kiệm so với giá bìa')
+        .nextElementSibling?.textContent?.replace(/\s/g, ''),
+      savings,
+    );
+    assert.equal(
+      summary.getByText('Tổng cộng').nextElementSibling?.textContent?.replace(/\s/g, ''),
+      total,
+    );
+  }
+  check('2 đầu sách · 3 cuốn', '40.000₫', '290.000₫');
+  fireEvent.click(view.getAllByRole('button', { name: 'Tăng số lượng' })[0]);
+  check('2 đầu sách · 4 cuốn', '60.000₫', '340.000₫');
+  assert.ok(summary.getByText('Miễn phí'));
+  fireEvent.click(view.getByLabelText('Chọn ' + books[0].title + ' để thanh toán'));
+  check('1 đầu sách · 1 cuốn', '0₫', '130.000₫');
+  fireEvent.click(view.getByLabelText('Chọn ' + books[1].title + ' để thanh toán'));
+  check('0 đầu sách · 0 cuốn', '0₫', '0₫');
+  assert.ok(
+    summary.getByRole('button', { name: 'Chọn sách để đặt hàng' }).hasAttribute('disabled'),
+  );
+});
+
 test('checkout buys only selected books, validates coupons and retains the rest of the cart', async () => {
   const originalFetch = globalThis.fetch;
   localStorage.setItem(
