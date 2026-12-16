@@ -5,6 +5,7 @@ import { api } from '../lib/api';
 import { readReceipts } from '../lib/shop-storage';
 import type { Order } from '../types';
 import CountedTextarea from './CountedTextarea';
+import { shortOrderLabel } from '../lib/order-labels';
 import { Modal } from './ui';
 
 export default function CancelOrder({
@@ -73,7 +74,8 @@ export default function CancelOrder({
         >
           <form className="cancel-order-form" onSubmit={cancel} aria-busy={busy}>
             <p>
-              Bạn muốn hủy đơn <strong>{order.id}</strong>? Thao tác này không thể khôi phục.
+              Bạn muốn hủy đơn <strong>{shortOrderLabel(order.id)}</strong>? Thao tác này không thể
+              khôi phục.
             </p>
             <label>
               Lý do hủy

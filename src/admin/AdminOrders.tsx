@@ -466,15 +466,6 @@ export default function AdminOrders() {
                 )}
               </section>
             </div>
-            <AfterSales
-              admin
-              key={selected.id}
-              order={selected}
-              onUpdate={(updated) => {
-                setSelected(updated);
-                reload();
-              }}
-            />
             <div className="admin-order-workflow">
               <h3>
                 <PackageCheck size={19} />
@@ -546,15 +537,24 @@ export default function AdminOrders() {
                     </div>
                   )}
                 </>
-              ) : (
-                <p className="muted">Đơn đã kết thúc, không còn bước xử lý tiếp theo.</p>
-              )}
+              ) : selected.status === 'cancelled' ? (
+                <p className="muted">Đơn hàng đã hủy.</p>
+              ) : null}
               {actionError && (
                 <p className="form-error" role="alert">
                   {actionError}
                 </p>
               )}
             </div>
+            <AfterSales
+              admin
+              key={selected.id}
+              order={selected}
+              onUpdate={(updated) => {
+                setSelected(updated);
+                reload();
+              }}
+            />
           </div>
         </Modal>
       )}

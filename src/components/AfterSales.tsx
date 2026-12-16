@@ -74,15 +74,15 @@ export default function AfterSales({
   );
   return (
     <section
-      className={admin ? 'admin-order-workflow' : 'panel'}
-      style={{ display: 'grid', gap: 12, overflowWrap: 'anywhere' }}
+      className={admin ? 'after-sales' : 'panel after-sales'}
+      aria-label="Đổi trả và hoàn tiền"
     >
       {r && (
-        <div>
+        <div className="return-details">
           <h3>
             {r.kind === 'return' ? 'Trả hàng' : 'Đổi sách'} · {returnLabels[r.state]}
           </h3>
-          <p>{r.reason}</p>
+          <p>Lý do: {r.reason}</p>
           {r.note && <p>Phản hồi từ cửa hàng: {r.note}</p>}
           <small>{dateTime(r.updated_at)}</small>
         </div>
@@ -104,7 +104,8 @@ export default function AfterSales({
             </label>
             <label>
               Lý do
-              <input
+              <textarea
+                rows={2}
                 value={note}
                 maxLength={500}
                 onChange={(e) => setNote(e.target.value)}
@@ -116,10 +117,11 @@ export default function AfterSales({
         </details>
       )}
       {admin && r && ['requested', 'approved'].includes(r.state) && (
-        <>
+        <div className="return-response">
           <label>
             Phản hồi cho khách hàng
-            <input
+            <textarea
+              rows={2}
               value={note}
               maxLength={500}
               onChange={(e) => setNote(e.target.value)}
@@ -141,7 +143,7 @@ export default function AfterSales({
               )
             )}
           </div>
-        </>
+        </div>
       )}
       {refund && (
         <>

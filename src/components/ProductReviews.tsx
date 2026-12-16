@@ -351,23 +351,29 @@ export default function ProductReviews({
       ))}
       {removing && (
         <Modal title="Xóa đánh giá của bạn" onClose={() => !busy && setRemoving(false)}>
-          <p>Đánh giá của bạn sẽ biến mất khỏi trang sách.</p>
-          {failure && (
-            <p role="alert" className="form-error">
-              {failure}
-            </p>
-          )}
-          <div className="reader-review-actions">
-            <button className="button secondary" disabled={busy} onClick={() => setRemoving(false)}>
-              Hủy
-            </button>
-            <button
-              className="button primary"
-              disabled={busy}
-              onClick={() => void update('DELETE')}
-            >
-              Xóa đánh giá
-            </button>
+          <div className="confirm-body">
+            <p>Bạn có chắc muốn xóa đánh giá này? Thao tác này không thể hoàn tác.</p>
+            {failure && (
+              <p role="alert" className="form-error">
+                {failure}
+              </p>
+            )}
+            <div className="modal-actions">
+              <button
+                className="button secondary"
+                disabled={busy}
+                onClick={() => setRemoving(false)}
+              >
+                Hủy
+              </button>
+              <button
+                className="button primary"
+                disabled={busy}
+                onClick={() => void update('DELETE')}
+              >
+                Xóa đánh giá
+              </button>
+            </div>
           </div>
         </Modal>
       )}

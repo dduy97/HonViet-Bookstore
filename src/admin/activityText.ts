@@ -1,3 +1,4 @@
+import { shortOrderLabel } from '../lib/order-labels';
 import { dateTime, money } from '../lib/api';
 import { statusNames } from '../types';
 import { adminSections } from '../lib/adminAccess';
@@ -56,9 +57,18 @@ function bookValue(field: string, v: unknown) {
   return text(v) || count(v) || 'Chưa có';
 }
 
-function activityTarget(log: ActivityLog) {
-  if (text(log.entity_name)) return log.entity_name!;
+const internalId = /^(?:[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}|[0-9a-f]{32,})$/i;
+
+function activityTarget(log: ActivityLog, labels: Map<string, string>) {
   const kind = log.action.split('.')[0];
+  if (['order', 'payment', 'return'].includes(kind)) {
+    if (/^HV-(?:[A-Z0-9]+-)?[A-Z0-9]+$/i.test(log.entity_id))
+      return 'Đơn hàng ' + (labels.get(log.entity_id) ?? shortOrderLabel(log.entity_id));
+    if (log.entity_id.startsWith('DEMO-')) return 'Đơn hàng mẫu';
+    return 'Đơn hàng không còn thông tin';
+  }
+  const entityName = text(log.entity_name).trim();
+  if (entityName && !internalId.test(entityName)) return entityName;
   if (kind === 'customer')
     return (
       text(log.details.name) ||
@@ -68,24 +78,19 @@ function activityTarget(log: ActivityLog) {
   if (kind === 'book' || kind === 'inventory' || kind === 'review')
     return text(log.details.title) || 'Sách không còn thông tin';
   if (kind === 'flash') return 'Chương trình flash sale không còn thông tin sản phẩm';
-  // Only customer-facing references belong in the activity list, never database IDs.
-  if (
-    (kind === 'return' || kind === 'order' || kind === 'payment') &&
-    /^HV-[A-Z0-9]+-[A-Z0-9]+$/i.test(log.entity_id)
-  )
+  if ((kind === 'category' || kind === 'coupon') && !internalId.test(log.entity_id))
     return log.entity_id;
-  if (kind === 'category' || kind === 'coupon') return log.entity_id;
-  return kind === 'order' || kind === 'payment' ? 'Đơn hàng không còn thông tin' : '';
+  return '';
 }
 
-export function describeActivity(log: ActivityLog) {
+export function describeActivity(log: ActivityLog, labels = new Map<string, string>()) {
   const d = log.details;
-  const entry = (label: string, lines: string[] = [], target = activityTarget(log)) => ({
+  const entry = (label: string, lines: string[] = [], target = activityTarget(log, labels)) => ({
     label,
     target,
     lines: lines.filter(Boolean),
   });
-  const title = text(d.title) || activityTarget(log);
+  const title = text(d.title) || activityTarget(log, labels);
   const orderStatus = text(d.to);
   switch (log.action) {
     case 'customer.recovery_requested':
@@ -102,6 +107,12 @@ export function describeActivity(log: ActivityLog) {
       return entry('Khôi phục tài khoản và đổi email');
     case 'customer.email_changed':
       return entry('Đổi email đăng nhập');
+    case 'category.renamed':
+      return entry('Đổi tên danh mục', [text(d.from) + ' → ' + text(d.to)]);
+    case 'category.deleted':
+      return entry('Xóa danh mục sách', [
+        d.parentName ? 'Danh mục mẹ: ' + text(d.parentName) : 'Danh mục cấp gốc',
+      ]);
     case 'category.created':
       return entry(
         'Thêm danh mục sách',
@@ -272,8 +283,8 @@ export function describeActivity(log: ActivityLog) {
   }
 }
 
-export function activityActor(log: ActivityLog) {
-  if (log.actor_name) return log.actor_name;
+export function activityActor(log: Pick<ActivityLog, 'actor' | 'actor_name'>) {
+  if (log.actor_name && !internalId.test(log.actor_name)) return log.actor_name;
   if (log.actor === 'guest') return 'Khách vãng lai';
   if (log.actor === 'system') return 'Hệ thống';
   if (log.actor === 'sepay') return 'SePay';

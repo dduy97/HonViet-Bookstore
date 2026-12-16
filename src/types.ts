@@ -57,6 +57,7 @@ export interface User {
 }
 export interface Category {
   name: string;
+  defaultName?: string;
   count: number;
   parentName?: string | null;
   totalCount?: number;

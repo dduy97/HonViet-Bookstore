@@ -1,3 +1,4 @@
+import { orderLabels } from '../lib/order-labels';
 import { useRef, useState } from 'react';
 import { CalendarDays, ChevronLeft, ChevronRight, RefreshCw, Eye, History } from 'lucide-react';
 import { useApi } from '../lib/useApi';
@@ -40,6 +41,7 @@ export default function Activity() {
     setPage(next);
     heading.current?.scrollIntoView?.({ block: 'start', behavior: 'instant' });
   };
+  const labels = orderLabels((data ?? []).map((log) => log.entity_id));
   const groups = new Map<string, ActivityLog[]>();
   for (const log of (data ?? []).slice(0, pageSize)) {
     const key = dayKey.format(new Date(log.created_at));
@@ -139,7 +141,7 @@ export default function Activity() {
               </header>
               <ul className="activity-list" aria-label="Các thao tác trong ngày">
                 {logs.map((log) => {
-                  const { label } = describeActivity(log);
+                  const { label } = describeActivity(log, labels);
                   return (
                     <li className="activity-row" key={log.id}>
                       <div className="activity-main">
@@ -199,13 +201,23 @@ export default function Activity() {
           </button>
         </nav>
       )}
-      {selected && <ActivityDetails log={selected} onClose={() => setSelected(null)} />}
+      {selected && (
+        <ActivityDetails labels={labels} log={selected} onClose={() => setSelected(null)} />
+      )}
     </>
   );
 }
 
-function ActivityDetails({ log, onClose }: { log: ActivityLog; onClose: () => void }) {
-  const { label, target, lines } = describeActivity(log);
+function ActivityDetails({
+  log,
+  labels,
+  onClose,
+}: {
+  log: ActivityLog;
+  labels: Map<string, string>;
+  onClose: () => void;
+}) {
+  const { label, target, lines } = describeActivity(log, labels);
   return (
     <Modal title="Chi tiết hoạt động" onClose={onClose} className="activity-inspector">
       <div className="activity-inspector-body">

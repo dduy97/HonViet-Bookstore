@@ -51,6 +51,8 @@ import { registerAfterSales } from './routes/after-sales.js';
 export function createApp(db, mailEnv = process.env, mailFactory) {
   const app = express();
   app.disable('x-powered-by');
+  // Opt in only when a reverse proxy on this host is the sole public entry point.
+  if (process.env.TRUST_LOCAL_PROXY === 'true') app.set('trust proxy', 'loopback');
   app.use(
     helmet({
       contentSecurityPolicy: {

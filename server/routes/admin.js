@@ -1,4 +1,5 @@
-import { registerCategories } from '../services/categories.js';
+import { registerCategories, listCategories } from '../services/categories.js';
+import { bookNumbers, validDimensions } from '../book-fields.ts';
 import { salesReport } from '../services/reports.js';
 import { Router } from 'express';
 import { randomUUID } from 'node:crypto';
@@ -59,15 +60,32 @@ export function adminRoutes(db) {
       cost: null,
       threshold: 10,
     };
+  function checkBook(book, previous) {
+    // Imported records may contain non-standard dimensions. Validate new edits only.
+    if (
+      book.dimensions &&
+      book.dimensions !== previous?.dimensions &&
+      !validDimensions(book.dimensions)
+    )
+      throw Object.assign(new Error('Kích thước cần 2 hoặc 3 số dương, ví dụ 20 x 14 x 2 cm.'), {
+        status: 400,
+      });
+    if (!listCategories(db, true).some((item) => item.name === book.category))
+      throw Object.assign(
+        new Error('Danh mục không còn tồn tại. Vui lòng tải lại và chọn danh mục khác.'),
+        { status: 400 },
+      );
+  }
   function saveSettings(id, input) {
     const old = settings(id);
     const cost = input.cost === undefined ? old.cost : input.cost;
-    const threshold = input.threshold ?? old.threshold;
+    const threshold = input.threshold === undefined ? old.threshold : input.threshold;
     if (
-      (cost !== null && (!Number.isInteger(cost) || cost < 0 || cost > 100000000)) ||
+      (cost !== null &&
+        (!Number.isInteger(cost) || cost < bookNumbers.cost.min || cost > bookNumbers.cost.max)) ||
       !Number.isInteger(threshold) ||
-      threshold < 1 ||
-      threshold > 100000
+      threshold < bookNumbers.threshold.min ||
+      threshold > bookNumbers.threshold.max
     )
       throw Object.assign(new Error('Giá nhập hoặc ngưỡng tồn kho không hợp lệ.'), { status: 400 });
     db.prepare('INSERT OR REPLACE INTO book_settings VALUES (?,?,?)').run(id, cost, threshold);
@@ -121,6 +139,7 @@ export function adminRoutes(db) {
     const id = randomUUID();
     const now = new Date().toISOString();
     transaction(db, () => {
+      checkBook(book);
       db.prepare('INSERT INTO books VALUES (?,?,?,?,?,?,?,?,?,?)').run(
         id,
         book.title,
@@ -162,6 +181,7 @@ export function adminRoutes(db) {
     });
     if (previous.image !== book.image) delete previous.displayImage;
     transaction(db, () => {
+      checkBook(book, previous);
       db.prepare(
         'UPDATE books SET title=?,category=?,price=?,original_price=?,featured=?,data=?,updated_at=? WHERE id=?',
       ).run(
@@ -288,7 +308,10 @@ export function adminRoutes(db) {
     res.json(
       db
         .prepare(
-          'SELECT m.*,b.title FROM inventory_movements m JOIN books b ON b.id=m.book_id ORDER BY m.created_at DESC LIMIT 300',
+          `SELECT m.*,b.title,CASE WHEN u.role='customer' THEN 'Khách hàng' ELSE u.name END AS actor_name FROM inventory_movements m
+          JOIN books b ON b.id=m.book_id
+          LEFT JOIN users u ON u.id=m.actor
+          ORDER BY m.created_at DESC LIMIT 300`,
         )
         .all(),
     ),

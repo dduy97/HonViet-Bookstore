@@ -1,3 +1,4 @@
+import PhoneInput from '../components/PhoneInput';
 import { useState, type FormEvent } from 'react';
 import { Pencil, Plus, Search, Trash2, Users } from 'lucide-react';
 import { useApi } from '../lib/useApi';
@@ -231,13 +232,7 @@ export default function Customers() {
                 )}
                 <label>
                   Số điện thoại
-                  <input
-                    name="phone"
-                    type="tel"
-                    maxLength={14}
-                    defaultValue={selected?.phone}
-                    autoComplete="off"
-                  />
+                  <PhoneInput initial={selected?.phone} autoComplete="off" />
                 </label>
               </>
             )}

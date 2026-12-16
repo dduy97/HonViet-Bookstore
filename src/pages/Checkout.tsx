@@ -17,6 +17,7 @@ import { Empty, ErrorState, Loading } from '../components/ui';
 import { useApi } from '../lib/useApi';
 import type { PaymentConfig } from '../components/PaymentPanel';
 import { QrCode, ShieldCheck } from 'lucide-react';
+import { normalizePhone, validPhone } from '../../server/phone.ts';
 import AddressEditor, { type AddressDraft } from '../components/AddressEditor';
 export default function Checkout() {
   const { cart, user, removePurchased, authLoading } = useStore();
@@ -49,6 +50,7 @@ export default function Checkout() {
   const selectedDestination = readDestination(user?.id);
   const selectedAddress =
     draft || (savedAddress ? { ...savedAddress, email: user?.email } : undefined);
+  const invalidPhone = !!selectedAddress && !validPhone(normalizePhone(selectedAddress.phone));
   const city = selectedAddress?.city || selectedDestination?.city || '';
   const request = useRef({ body: '', key: crypto.randomUUID() });
   const addressOwner = useRef(user?.id);
@@ -127,7 +129,8 @@ export default function Checkout() {
   }, [quoteBody, quoteKey, items.length, unavailable]);
   const submit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
-    if (busy || !matchingQuote || quoteError || unavailable || !selectedAddress) return;
+    if (busy || !matchingQuote || quoteError || unavailable || !selectedAddress || invalidPhone)
+      return;
     setError('');
     setBusy(true);
     const form = new FormData(e.currentTarget);
@@ -265,6 +268,11 @@ export default function Checkout() {
                       <p>
                         {selectedAddress.address}, {selectedAddress.city}
                       </p>
+                      {invalidPhone && (
+                        <p className="error-text" role="alert">
+                          Số điện thoại chưa hợp lệ. Chọn “Thay đổi” để nhập lại số gồm 10 chữ số.
+                        </p>
+                      )}
                       {selectedAddress.email && <small>{selectedAddress.email}</small>}
                     </>
                   ) : (
@@ -518,6 +526,7 @@ export default function Checkout() {
                 unavailable ||
                 !matchingQuote ||
                 !selectedAddress ||
+                invalidPhone ||
                 !!quoteError ||
                 items.length !== selected.length
               }

@@ -1,3 +1,4 @@
+import { orderLabels } from '../lib/order-labels';
 import { Link } from 'react-router-dom';
 import { useState } from 'react';
 import {
@@ -128,6 +129,7 @@ export default function Dashboard() {
   const { data, loading, error, reload } = useApi<Overview>(
     `/admin/overview?${period === 'month' ? `month=${month}` : `days=${period}`}&demo=${demo}`,
   );
+  const labels = orderLabels((data?.recentOrders ?? []).map((order) => order.id));
   const categories = data
     ? [...data.categoryCounts].sort(
         (a, b) => b.count - a.count || a.name.localeCompare(b.name, 'vi'),
@@ -372,7 +374,7 @@ export default function Dashboard() {
                                 to={`/admin/don-hang?order=${encodeURIComponent(order.id)}`}
                                 className="table-link"
                               >
-                                {order.id}
+                                {labels.get(order.id)}
                               </Link>
                               {order.id.startsWith('DEMO-') && <small>Dữ liệu mẫu</small>}
                             </td>

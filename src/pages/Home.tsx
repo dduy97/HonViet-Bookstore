@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { ChevronRight, LibraryBig } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { useApi } from '../lib/useApi';
-import type { Book, BookPage } from '../types';
+import type { Book, BookPage, Category } from '../types';
 import BookShelf from '../components/BookShelf';
 import BookCard from '../components/BookCard';
 import { RecommendationGrid, RecommendationShelf } from '../components/ProductRecommendations';
@@ -153,6 +153,14 @@ function HomeRecommendations({ books }: { books: Book[] }) {
 }
 
 export default function Home() {
+  const { data: categories } = useApi<Category[]>('/categories');
+  const categoryName = (original: string) => {
+    if (!categories) return original;
+    return (
+      categories.find((item) => item.defaultName === original) ??
+      categories.find((item) => !item.defaultName && item.name === original)
+    )?.name;
+  };
   const shelf = useApi<BookPage>('/books?' + shelfQuery);
   const bookById = new Map(shelf.data?.items.map((book) => [book.id, book]));
   const shelfBooks = shelfIds
@@ -187,7 +195,9 @@ export default function Home() {
           </Link>
         </header>
         <ul className="catalog-market-category-list">
-          {bookCategories.slice(0, categoryCovers.length).map(({ name }, index) => {
+          {bookCategories.slice(0, categoryCovers.length).map((item, index) => {
+            const name = categoryName(item.name);
+            if (!name) return null;
             const query = new URLSearchParams({ category: name });
             return (
               <li key={name}>
@@ -208,9 +218,20 @@ export default function Home() {
           })}
         </ul>
       </section>
-      {collections.map((collection) => (
-        <BookCollection key={collection.id} collection={collection} />
-      ))}
+      {collections.map((collection) => {
+        const tabs = collection.tabs.flatMap((tab) => {
+          if (!tab.query.category) return [tab];
+          const name = categoryName(tab.query.category);
+          if (!name) return [];
+          return [name === tab.query.category ? tab : { name, query: { category: name } }];
+        });
+        return tabs.length ? (
+          <BookCollection
+            key={collection.id + tabs.map((tab) => tab.name).join('|')}
+            collection={{ ...collection, tabs }}
+          />
+        ) : null;
+      })}
       <HomeRecommendations books={shelfBooks} />
       <div className="catalog-view-all">
         <Link to="/sach">

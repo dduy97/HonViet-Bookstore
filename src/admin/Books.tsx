@@ -183,7 +183,7 @@ export default function Books() {
                           <div>
                             <b>{b.title}</b>
                             <small>
-                              {b.sku || b.id.slice(0, 12)}
+                              {b.sku || 'Chưa có mã sách'}
                               {b.featured && <span className="featured-tag">Tuyển chọn</span>}
                             </small>
                           </div>

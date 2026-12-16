@@ -6,6 +6,8 @@ import { useStore } from '../context/StoreContext';
 import { Loading, ErrorState, Empty } from '../components/ui';
 import type { Book } from '../types';
 import StockEditor from './StockEditor';
+import { shortOrderLabel } from '../lib/order-labels';
+import { activityActor } from './activityText';
 import { exportCsv } from './export';
 interface Movement {
   id: string;
@@ -14,6 +16,7 @@ interface Movement {
   delta: number;
   reason: string;
   actor: string;
+  actor_name?: string | null;
   created_at: string;
 }
 function isOutOfStock(book: Book) {
@@ -228,8 +231,10 @@ export default function Inventory() {
                             {m.delta}
                           </b>
                         </td>
-                        <td>{m.reason}</td>
-                        <td>{m.actor}</td>
+                        <td>
+                          {m.reason.replace(/\bHV-[A-Z0-9]+-[A-Z0-9]{6}\b/gi, shortOrderLabel)}
+                        </td>
+                        <td>{activityActor(m)}</td>
                       </tr>
                     ))}
                   </tbody>

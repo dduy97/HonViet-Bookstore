@@ -1,3 +1,5 @@
+import PhoneInput from './PhoneInput';
+import { orderLabels } from '../lib/order-labels';
 import { useEffect, useId, useRef, useState, type ChangeEvent, type FormEvent } from 'react';
 import { Link } from 'react-router-dom';
 import { IMaskInput } from 'react-imask';
@@ -219,14 +221,7 @@ function EditProfile({ profile }: { profile: Profile }) {
         </div>
         <label>
           Số điện thoại
-          <input
-            type="tel"
-            name="phone"
-            pattern="(0|\+84)[0-9]{9,10}"
-            autoComplete="tel"
-            defaultValue={profile.phone}
-            placeholder="0901234567"
-          />
+          <PhoneInput initial={profile.phone} />
         </label>
         <div className="birthday-field">
           <label>
@@ -450,6 +445,7 @@ export function AccountNotifications() {
       window.clearInterval(interval);
     };
   }, [reload]);
+  const labels = orderLabels((data ?? []).map((order) => order.id));
   const recent =
     data &&
     [...data]
@@ -534,7 +530,7 @@ export function AccountNotifications() {
               </span>
               <div>
                 <h3>
-                  {statusNames[order.status]} · {order.id}
+                  {statusNames[order.status]} · {labels.get(order.id)}
                 </h3>
                 <p>
                   {order.items.length} đầu sách · {money(order.total)}

@@ -849,6 +849,34 @@ test('back-to-top button appears after scrolling and returns keyboard focus to t
   assert.equal(view.queryByRole('button', { name: 'Về đầu trang' }), null);
 });
 
+test('phone field rejects overlong edits without clipping pasted numbers and normalizes +84', async () => {
+  const { default: PhoneInput } = await import('../src/components/PhoneInput');
+  const view = render(<PhoneInput />);
+  const input = view.getByRole('textbox') as HTMLInputElement;
+  const enter = (value: string) => fireEvent.change(input, { target: { value } });
+  assert.ok(input.validity.valid);
+  enter('09012345678');
+  assert.equal(input.value, '');
+  assert.equal(input.validity.valid, false);
+  assert.match(view.getByRole('alert').textContent || '', /10 chữ số/);
+  enter('090123456');
+  assert.equal(input.validity.valid, false);
+  enter('0901234567');
+  assert.ok(input.validity.valid);
+  enter('09012345678');
+  assert.equal(input.value, '0901234567');
+  assert.equal(input.validity.valid, false);
+  enter('+84 912 345 678');
+  assert.equal(input.value, '0912345678');
+  assert.ok(input.validity.valid);
+  enter('');
+  assert.ok(input.validity.valid);
+  view.rerender(<PhoneInput required />);
+  assert.equal(input.validity.valid, false);
+  view.rerender(<PhoneInput key="old" initial="09012345678" />);
+  assert.equal((view.getByRole('textbox') as HTMLInputElement).validity.valid, false);
+});
+
 test('profile birthday keeps slash separators and caret stable while typing and editing', async () => {
   const { default: userEvent } = await import('@testing-library/user-event');
   const user = userEvent.setup({ document });
@@ -938,7 +966,7 @@ test('profile birthday keeps slash separators and caret stable while typing and 
   }
 });
 
-test('the address editor renders inline and saves selections from scrollable region lists', async () => {
+test('the address editor renders inline and saves selections from collapsible region dropdowns', async () => {
   const originalFetch = globalThis.fetch;
   let saved: Record<string, string> | null = null;
   globalThis.fetch = async (url, init) => {
@@ -968,10 +996,15 @@ test('the address editor renders inline and saves selections from scrollable reg
     fireEvent.click(view.getByRole('button', { name: 'Thêm địa chỉ' }));
     assert.equal(view.queryByRole('dialog'), null);
     assert.ok(view.getByRole('heading', { name: 'Thêm địa chỉ' }).closest('#dia-chi'));
-    const province = view.getByRole('listbox', { name: 'Tỉnh / Thành phố' });
-    const ward = view.getByRole('listbox', { name: 'Phường / Xã' });
+    const province = view.getByRole('combobox', { name: 'Tỉnh / Thành phố' });
+    const ward = view.getByRole('combobox', { name: 'Phường / Xã' });
     await waitFor(() => assert.ok((province as HTMLSelectElement).options.length > 1));
-    assert.equal(province.getAttribute('size'), '5');
+    assert.equal(province.hasAttribute('size'), false);
+    assert.equal(ward.hasAttribute('size'), false);
+    const system = view.getByRole('combobox', { name: 'Định dạng địa chỉ' });
+    fireEvent.change(system, { target: { value: 'legacy' } });
+    assert.equal(view.getByRole('combobox', { name: 'Quận / Huyện' }).hasAttribute('size'), false);
+    fireEvent.change(system, { target: { value: 'current' } });
     fireEvent.change(province, { target: { value: '79' } });
     fireEvent.change(ward, { target: { value: '1' } });
     for (const [label, value] of [
@@ -1360,6 +1393,51 @@ test('compact order labels distinguish collisions and admin updates keep the ori
   }
 });
 
+test('admin can review a return separately from the completed order timeline', async (t) => {
+  const date = '2026-12-07T03:00:00Z';
+  const order = {
+    id: 'HV-52FB8F',
+    status: 'completed',
+    customer: { name: 'Khách thử', phone: '0901234567', address: '12 Nguyễn Du', city: 'Hà Nội' },
+    items: [{ bookId: '1', title: 'Sách kiểm thử', price: 100000, quantity: 1 }],
+    subtotal: 100000,
+    shipping: 30000,
+    total: 130000,
+    created_at: date,
+    updated_at: date,
+    afterSale: { kind: 'return', state: 'requested', reason: 'Bìa sách bị rách', updated_at: date },
+  };
+  t.mock.method(globalThis, 'fetch', async (url: string) =>
+    Response.json(
+      url.startsWith('/api/admin/orders?')
+        ? { items: [order], counts: { completed: 1 }, total: 1, pages: 1 }
+        : null,
+    ),
+  );
+  const view = render(
+    <MemoryRouter>
+      <StoreProvider>
+        <AdminOrders />
+      </StoreProvider>
+    </MemoryRouter>,
+  );
+  fireEvent.click(await view.findByRole('button', { name: 'Xem đơn HV-52FB8F' }));
+  const dialog = view.getByRole('dialog');
+  const returns = within(dialog).getByRole('region', { name: 'Đổi trả và hoàn tiền' });
+  const timeline = within(dialog).getByRole('list', { name: 'Tiến trình đơn hàng' });
+  assert.equal(dialog.querySelectorAll('.admin-order-workflow').length, 1);
+  assert.ok(timeline.compareDocumentPosition(returns) & window.Node.DOCUMENT_POSITION_FOLLOWING);
+  const form = within(returns);
+  assert.ok(form.getByText(/Bìa sách bị rách/));
+  const approve = form.getByRole('button', { name: 'Duyệt yêu cầu' });
+  assert.ok(approve.hasAttribute('disabled'));
+  fireEvent.change(form.getByLabelText('Phản hồi cho khách hàng'), {
+    target: { value: 'Cửa hàng đã tiếp nhận yêu cầu.' },
+  });
+  assert.equal(approve.hasAttribute('disabled'), false);
+  assert.equal(form.getByRole('button', { name: 'Từ chối' }).hasAttribute('disabled'), false);
+});
+
 test('customer order details show compact legacy access and retain bank payment without order QR', async () => {
   const originalFetch = globalThis.fetch;
   const id = 'HV-MX98CASG-4E52E1';
@@ -1660,7 +1738,7 @@ test('activity describes stock and order actions and keeps old book logs readabl
           ...common,
           id: '2',
           action: 'order.status',
-          entity_id: 'HV-TEST-123',
+          entity_id: 'HV-MXO58VW7-7E921E',
           details: {
             from: 'pending',
             to: 'cancelled',
@@ -1712,7 +1790,7 @@ test('activity describes stock and order actions and keeps old book logs readabl
     assert.equal(view.container.innerHTML.includes(internalId), false);
     for (const [action, expected] of [
       ['Nhập kho 100 cuốn', ['Tính Bản Ác', 'Lý do: Nhập hàng tháng 12']],
-      ['Khách hủy đơn hàng', ['HV-TEST-123', 'Chờ xác nhận → Đã hủy', 'Lý do: Đặt nhầm']],
+      ['Khách hủy đơn hàng', ['Đơn hàng HV-7E921E', 'Chờ xác nhận → Đã hủy', 'Lý do: Đặt nhầm']],
       [
         'Lưu thông tin sách',
         ['Sách cũ', 'Bản ghi cũ chỉ lưu tên và giá bán. Cả hai mục đều giữ nguyên.'],

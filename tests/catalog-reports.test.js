@@ -220,4 +220,118 @@ test('categories persist without books, reject duplicates and require catalog pe
     db.prepare("SELECT count(*) n FROM audit_logs WHERE action='category.parent_changed'").get().n,
     2,
   );
+
+  const pathFor = (name) => '/admin/categories/' + encodeURIComponent(name);
+  const rename = (from, name) => request(pathFor(from), 'owner', { name }, 'PATCH');
+  const remove = (name, as = 'owner') => request(pathFor(name), as, undefined, 'DELETE');
+  const categories = async () => (await request('/categories', 'reader')).json();
+
+  await t.test(
+    'rename updates default and custom children, hidden books and public filtering',
+    async () => {
+      assert.equal((await rename(child, ' KINH  TẾ ')).status, 409);
+      assert.equal((await rename(child, '  ')).status, 400);
+      assert.equal((await edit(child, 'Văn học')).status, 200);
+      assert.equal((await rename('Văn học', 'Văn học Việt')).status, 200);
+      const rows = await categories();
+      assert.ok(!rows.some((item) => item.name === 'Văn học'));
+      assert.equal(rows.find((item) => item.name === 'Văn học Việt').defaultName, 'Văn học');
+      for (const name of [child, 'Tiểu thuyết'])
+        assert.equal(rows.find((item) => item.name === name).parentName, 'Văn học Việt');
+      assert.equal((await rename(child, 'Tiểu thuyết mới')).status, 200);
+      assert.deepEqual(await results('Văn học Việt'), ['child-book', 'parent-book']);
+      for (const id of ['child-book', 'hidden-book']) {
+        const row = db.prepare('SELECT category,data FROM books WHERE id=?').get(id);
+        assert.equal(row.category, 'Tiểu thuyết mới');
+        assert.equal(JSON.parse(row.data).category, row.category);
+      }
+      assert.equal((await remove('Tiểu thuyết mới')).status, 409);
+      assert.equal((await remove('Kinh tế')).status, 409);
+    },
+  );
+  await t.test(
+    'only authorized staff can delete empty categories, including defaults',
+    async () => {
+      for (const name of ['Sách nghề nghiệp', 'Tiểu thuyết']) {
+        assert.equal((await remove(name, 'staff')).status, 403);
+        assert.equal((await remove(name)).status, 200);
+        assert.equal((await remove(name)).status, 404);
+        assert.ok(!(await categories()).some((item) => item.name === name));
+      }
+      assert.equal(
+        (await request('/admin/categories', 'owner', { name: 'Tiểu thuyết' })).status,
+        201,
+      );
+      assert.equal(
+        (await categories()).find((item) => item.name === 'Tiểu thuyết').parentName,
+        null,
+      );
+      for (const action of ['category.renamed', 'category.deleted'])
+        assert.equal(
+          db.prepare('SELECT count(*) n FROM audit_logs WHERE action=?').get(action).n,
+          2,
+        );
+    },
+  );
+  await t.test(
+    'book inputs are validated on create and update without partial writes',
+    async () => {
+      const book = {
+        title: 'Sách kiểm thử',
+        category: 'Văn học Việt',
+        image: '/covers/book.webp',
+        price: 50000,
+        originalPrice: 70000,
+        cost: 0,
+        threshold: 1,
+        publicationYear: '02/2014',
+        pages: '180',
+        weight: '220',
+        dimensions: '21 x 15,5 x 1 cm',
+      };
+      const created = await request('/admin/books', 'owner', book);
+      assert.equal(created.status, 201);
+      const { id } = await created.json();
+      for (const bad of [
+        { title: '   ' },
+        { price: -1 },
+        { price: 2.5 },
+        { originalPrice: 40000 },
+        { threshold: 0 },
+        { threshold: null },
+        { cost: -1 },
+        { pages: '-3' },
+        { pages: '1e3' },
+        { weight: '0' },
+        { weight: '3.4' },
+        { publicationYear: '13/2014' },
+        { publicationYear: '9999' },
+        { dimensions: '20 x -15 cm' },
+        { category: 'Văn học' },
+      ]) {
+        assert.equal(
+          (await request('/admin/books', 'owner', { ...book, ...bad })).status,
+          400,
+          JSON.stringify(bad),
+        );
+        assert.equal(
+          (
+            await request(
+              '/admin/books/' + id,
+              'owner',
+              { ...book, title: 'Đã sửa', ...bad },
+              'PUT',
+            )
+          ).status,
+          400,
+          JSON.stringify(bad),
+        );
+      }
+      assert.equal(
+        db.prepare('SELECT count(*) n FROM books WHERE category=?').get(book.category).n,
+        2,
+      );
+      assert.equal(db.prepare('SELECT title FROM books WHERE id=?').get(id).title, book.title);
+    },
+  );
 });
